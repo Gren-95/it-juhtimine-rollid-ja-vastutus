@@ -22,6 +22,55 @@
       transform: translateX(0);
       opacity: 1;
     }
+
+    /* ── Fluid slide content container ── */
+    .sc {
+      width: 100%;
+      padding-left:  clamp(3rem, 8vw, 10rem);
+      padding-right: clamp(3rem, 8vw, 10rem);
+    }
+
+    /* ── Typography scale ── */
+    .s-label { font-size: clamp(0.6rem,  1vw,   0.85rem); letter-spacing: 0.12em; }
+    .s-h1    { font-size: clamp(4rem,    9vw,   10rem);  line-height: 1.05; }
+    .s-h2    { font-size: clamp(2rem,    4.5vw,  5rem);  }
+    .s-h3    { font-size: clamp(1.3rem,  2.8vw,  2.8rem); }
+    .s-role  { font-size: clamp(2.8rem,  5.5vw,  6rem);  }
+    .s-num   { font-size: clamp(2.5rem,  5vw,    5.5rem); line-height: 1; }
+    .s-body  { font-size: clamp(0.9rem,  1.5vw,  1.3rem); }
+    .s-sub   { font-size: clamp(0.8rem,  1.3vw,  1.1rem); }
+    .s-xs    { font-size: clamp(0.7rem,  1.1vw,  0.9rem); }
+
+    /* ── Spacing helpers ── */
+    .s-mb-s  { margin-bottom: clamp(0.75rem, 1.5vw, 1.5rem); }
+    .s-mb-m  { margin-bottom: clamp(1.5rem,  3vw,   3rem);   }
+    .s-mb-l  { margin-bottom: clamp(2rem,    4.5vw, 5rem);   }
+    .s-gap   { gap: clamp(1rem,   2vw, 2.5rem); }
+    .s-gap-s { gap: clamp(0.5rem, 1vw, 1rem);   }
+    .s-p     { padding: clamp(1rem, 2.5vw, 2.5rem); }
+    .s-p-s   { padding: clamp(0.5rem, 1.2vw, 1.2rem); }
+
+    /* ── Pill / badge elements ── */
+    .s-pill {
+      padding: clamp(0.4rem, 0.7vw, 0.65rem) clamp(0.75rem, 1.3vw, 1.3rem);
+      font-size: clamp(0.8rem, 1.3vw, 1.1rem);
+      border-radius: 999px;
+    }
+    .s-badge {
+      padding: clamp(0.5rem, 0.9vw, 0.85rem) clamp(1.25rem, 2vw, 2rem);
+      font-size: clamp(0.95rem, 1.5vw, 1.3rem);
+      border-radius: 0.85rem;
+    }
+    .s-badge-s {
+      padding: clamp(0.35rem, 0.6vw, 0.55rem) clamp(0.75rem, 1.2vw, 1.1rem);
+      font-size: clamp(0.7rem, 1.1vw, 0.9rem);
+      border-radius: 0.6rem;
+    }
+
+    /* ── Grid layouts ── */
+    .s-grid-2 { display: grid; grid-template-columns: 1fr 1fr;       gap: clamp(1rem, 2.5vw, 2.5rem); }
+    .s-grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr;   gap: clamp(0.75rem, 2vw, 2rem);  }
+    .s-grid-4 { display: grid; grid-template-columns: 1fr 1fr 1fr 1fr; gap: clamp(0.5rem, 1.5vw, 1.5rem); }
   </style>
 </head>
 <body class="bg-gray-950 overflow-hidden h-screen select-none">
@@ -62,14 +111,14 @@
 
     <!-- SLIDE 1 · Title -->
     <div class="slide active flex-col items-center justify-center h-full bg-[#3CBFB8] relative overflow-hidden">
-      <div class="absolute top-0 right-0 w-72 h-72 rounded-full bg-white opacity-10 translate-x-24 -translate-y-24"></div>
-      <div class="absolute bottom-0 left-0 w-48 h-48 rounded-full bg-white opacity-10 -translate-x-16 translate-y-16"></div>
-      <div class="text-center px-12 z-10">
-        <p class="text-white/60 text-xs tracking-widest uppercase font-semibold mb-6">IT juhtimise head tavad koolis</p>
-        <h1 class="text-7xl font-black text-white leading-tight mb-4">Rollid ja<br>vastutus</h1>
-        <div class="w-20 h-1 bg-white/40 mx-auto my-6"></div>
-        <p class="text-white/80 text-xl mb-10">Alateemad 4.0 ja 4.1 - IT-rollide jagunemine</p>
-        <div class="flex items-center justify-center gap-3 text-white/60 text-base">
+      <div class="absolute top-0 right-0 rounded-full bg-white opacity-10" style="width:40vmin;height:40vmin;transform:translate(40%,-40%)"></div>
+      <div class="absolute bottom-0 left-0 rounded-full bg-white opacity-10" style="width:28vmin;height:28vmin;transform:translate(-35%,35%)"></div>
+      <div class="sc text-center z-10">
+        <p class="s-label text-white/60 uppercase font-semibold s-mb-m">IT juhtimise head tavad koolis</p>
+        <h1 class="s-h1 font-black text-white s-mb-s">Rollid ja<br>vastutus</h1>
+        <div class="mx-auto my-[2vw] bg-white/40" style="width:5vw;height:3px"></div>
+        <p class="s-body text-white/80 s-mb-l">Alateemad 4.0 ja 4.1 - IT-rollide jagunemine</p>
+        <div class="flex items-center justify-center s-gap-s s-body text-white/60">
           <span>Eero &amp; Efe</span><span>·</span><span>2025</span>
         </div>
       </div>
@@ -77,46 +126,54 @@
 
     <!-- SLIDE 2 · Agenda -->
     <div class="slide flex-col items-center justify-center h-full bg-white">
-      <div class="max-w-2xl w-full px-14">
-        <p class="text-[#3CBFB8] text-xs tracking-widest uppercase font-semibold mb-3">Sisukord</p>
-        <h2 class="text-4xl font-bold text-gray-800 mb-8">Mida me täna käsitleme?</h2>
-        <div class="space-y-4">
-          <div class="flex items-start gap-5 p-5 bg-[#f0fbfa] rounded-2xl border border-[#3CBFB8]/20">
-            <span class="text-2xl font-black text-[#3CBFB8] mt-0.5 w-10 shrink-0">4.0</span>
+      <div class="sc">
+        <p class="s-label text-[#3CBFB8] uppercase font-semibold s-mb-s">Sisukord</p>
+        <h2 class="s-h2 font-bold text-gray-800 s-mb-m">Mida me täna käsitleme?</h2>
+        <div style="display:flex;flex-direction:column;gap:clamp(0.75rem,1.5vw,1.5rem)">
+          <div class="flex items-start s-gap bg-[#f0fbfa] rounded-2xl border border-[#3CBFB8]/20 s-p">
+            <span class="s-h3 font-black text-[#3CBFB8] shrink-0" style="width:3.5vw">4.0</span>
             <div>
-              <p class="font-bold text-gray-800 text-lg">Rollid ja vastutus</p>
-              <p class="text-gray-500 text-sm">IT-meeskond · 3 ülesannet · koolide reaalsus · IT-organisatsioon</p>
+              <p class="s-body font-bold text-gray-800">Rollid ja vastutus</p>
+              <p class="s-sub text-gray-500">IT-meeskond · 3 ülesannet · koolide reaalsus · IT-organisatsioon</p>
             </div>
           </div>
-          <div class="flex items-start gap-5 p-5 bg-[#f0fbfa] rounded-2xl border border-[#3CBFB8]/20">
-            <span class="text-2xl font-black text-[#3CBFB8] mt-0.5 w-10 shrink-0">4.1</span>
+          <div class="flex items-start s-gap bg-[#f0fbfa] rounded-2xl border border-[#3CBFB8]/20 s-p">
+            <span class="s-h3 font-black text-[#3CBFB8] shrink-0" style="width:3.5vw">4.1</span>
             <div>
-              <p class="font-bold text-gray-800 text-lg">IT-rollide jagunemine</p>
-              <p class="text-gray-500 text-sm">Org-skeem · rollide tabel · koostööpartnerid · hea tava näide</p>
+              <p class="s-body font-bold text-gray-800">IT-rollide jagunemine</p>
+              <p class="s-sub text-gray-500">Org-skeem · rollide tabel · koostööpartnerid · hea tava näide</p>
             </div>
           </div>
         </div>
-        <p class="text-gray-300 text-xs mt-6 text-center">Allikas: IT juhtimise head tavad koolis (Tiigrihüpe, 2013)</p>
+        <p class="s-label text-gray-300 text-center s-mb-s" style="margin-top:clamp(1rem,2vw,2rem)">Allikas: IT juhtimise head tavad koolis (Tiigrihüpe, 2013)</p>
       </div>
     </div>
 
-    <!-- SLIDE 3 · IT-meeskond - kes nad on -->
+    <!-- SLIDE 3 · IT-meeskond -->
     <div class="slide flex-col items-center justify-center h-full bg-white">
-      <div class="max-w-3xl w-full px-14">
-        <p class="text-[#3CBFB8] text-xs tracking-widest uppercase font-semibold mb-3">4. Rollid ja vastutus</p>
-        <h2 class="text-4xl font-bold text-gray-800 mb-8">IT-meeskond koolis</h2>
-        <div class="grid grid-cols-2 gap-5">
-          <div class="p-5 rounded-2xl bg-[#f0fbfa] border border-[#3CBFB8]/20">
-            <p class="text-[#3CBFB8] font-bold flex items-center gap-2"><span class="text-xl">👥</span> Eriharidusega spetsialistid</p>
+      <div class="sc">
+        <p class="s-label text-[#3CBFB8] uppercase font-semibold s-mb-s">4. Rollid ja vastutus</p>
+        <h2 class="s-h2 font-bold text-gray-800 s-mb-m">IT-meeskond koolis</h2>
+        <div class="s-grid-2">
+          <div class="s-p rounded-2xl bg-[#f0fbfa] border border-[#3CBFB8]/20">
+            <p class="s-body text-[#3CBFB8] font-bold flex items-center s-gap-s">
+              <span style="font-size:clamp(1.2rem,2.5vw,2.5rem)">👥</span> Eriharidusega spetsialistid
+            </p>
           </div>
-          <div class="p-5 rounded-2xl bg-[#f0fbfa] border border-[#3CBFB8]/20">
-            <p class="text-[#3CBFB8] font-bold flex items-center gap-2"><span class="text-xl">📏</span> Suurus maarrab tööjaotuse</p>
+          <div class="s-p rounded-2xl bg-[#f0fbfa] border border-[#3CBFB8]/20">
+            <p class="s-body text-[#3CBFB8] font-bold flex items-center s-gap-s">
+              <span style="font-size:clamp(1.2rem,2.5vw,2.5rem)">📏</span> Suurus maarrab tööjaotuse
+            </p>
           </div>
-          <div class="p-5 rounded-2xl bg-[#f0fbfa] border border-[#3CBFB8]/20">
-            <p class="text-[#3CBFB8] font-bold flex items-center gap-2"><span class="text-xl">🏫</span> IT-juhi ametikoht on haruldus</p>
+          <div class="s-p rounded-2xl bg-[#f0fbfa] border border-[#3CBFB8]/20">
+            <p class="s-body text-[#3CBFB8] font-bold flex items-center s-gap-s">
+              <span style="font-size:clamp(1.2rem,2.5vw,2.5rem)">🏫</span> IT-juhi ametikoht on haruldus
+            </p>
           </div>
-          <div class="p-5 rounded-2xl bg-[#f0fbfa] border border-[#3CBFB8]/20">
-            <p class="text-[#3CBFB8] font-bold flex items-center gap-2"><span class="text-xl">⚖️</span> Jätkusuutlik korraldus vajab planeerimist</p>
+          <div class="s-p rounded-2xl bg-[#f0fbfa] border border-[#3CBFB8]/20">
+            <p class="s-body text-[#3CBFB8] font-bold flex items-center s-gap-s">
+              <span style="font-size:clamp(1.2rem,2.5vw,2.5rem)">⚖️</span> Jätkusuutlik korraldus vajab planeerimist
+            </p>
           </div>
         </div>
       </div>
@@ -124,21 +181,21 @@
 
     <!-- SLIDE 4 · 3 ülesannet -->
     <div class="slide flex-col items-center justify-center h-full bg-gray-950">
-      <div class="max-w-3xl w-full px-14">
-        <p class="text-[#3CBFB8] text-xs tracking-widest uppercase font-semibold mb-3">4. Rollid ja vastutus</p>
-        <h2 class="text-4xl font-bold text-white mb-10">IT-meeskonna kolm põhiülesannet</h2>
-        <div class="space-y-4">
-          <div class="flex items-center gap-6 p-6 bg-white/5 rounded-2xl border border-white/10">
-            <span class="text-4xl font-black text-[#3CBFB8] shrink-0 leading-none">1</span>
-            <p class="font-bold text-white text-lg">Tagada infosüsteemi toimimine ja kasutajatugi</p>
+      <div class="sc">
+        <p class="s-label text-[#3CBFB8] uppercase font-semibold s-mb-s">4. Rollid ja vastutus</p>
+        <h2 class="s-h2 font-bold text-white s-mb-m">IT-meeskonna kolm põhiülesannet</h2>
+        <div style="display:flex;flex-direction:column;gap:clamp(0.75rem,1.5vw,1.5rem)">
+          <div class="flex items-center s-gap s-p bg-white/5 rounded-2xl border border-white/10">
+            <span class="s-num font-black text-[#3CBFB8] shrink-0">1</span>
+            <p class="s-body font-bold text-white">Tagada infosüsteemi toimimine ja kasutajatugi</p>
           </div>
-          <div class="flex items-center gap-6 p-6 bg-white/5 rounded-2xl border border-white/10">
-            <span class="text-4xl font-black text-[#3CBFB8] shrink-0 leading-none">2</span>
-            <p class="font-bold text-white text-lg">Juhtida infosüsteemi arengut</p>
+          <div class="flex items-center s-gap s-p bg-white/5 rounded-2xl border border-white/10">
+            <span class="s-num font-black text-[#3CBFB8] shrink-0">2</span>
+            <p class="s-body font-bold text-white">Juhtida infosüsteemi arengut</p>
           </div>
-          <div class="flex items-center gap-6 p-6 bg-white/5 rounded-2xl border border-white/10">
-            <span class="text-4xl font-black text-[#3CBFB8] shrink-0 leading-none">3</span>
-            <p class="font-bold text-white text-lg">Toime tulla avariide ja eriolukordadega</p>
+          <div class="flex items-center s-gap s-p bg-white/5 rounded-2xl border border-white/10">
+            <span class="s-num font-black text-[#3CBFB8] shrink-0">3</span>
+            <p class="s-body font-bold text-white">Toime tulla avariide ja eriolukordadega</p>
           </div>
         </div>
       </div>
@@ -146,21 +203,21 @@
 
     <!-- SLIDE 5 · Koolide reaalsus -->
     <div class="slide flex-col items-center justify-center h-full bg-white">
-      <div class="max-w-3xl w-full px-14">
-        <p class="text-[#3CBFB8] text-xs tracking-widest uppercase font-semibold mb-3">4. Rollid ja vastutus</p>
-        <h2 class="text-4xl font-bold text-gray-800 mb-8">Koolide reaalsus</h2>
-        <div class="space-y-4">
-          <div class="flex items-center gap-4 p-5 rounded-xl bg-amber-50 border border-amber-200">
-            <span class="text-2xl shrink-0">⚠️</span>
-            <p class="text-gray-700 font-semibold">IT-juhi ametikoht on haruldus</p>
+      <div class="sc">
+        <p class="s-label text-[#3CBFB8] uppercase font-semibold s-mb-s">4. Rollid ja vastutus</p>
+        <h2 class="s-h2 font-bold text-gray-800 s-mb-m">Koolide reaalsus</h2>
+        <div style="display:flex;flex-direction:column;gap:clamp(0.75rem,1.5vw,1.5rem)">
+          <div class="flex items-center s-gap s-p rounded-xl bg-amber-50 border border-amber-200">
+            <span class="shrink-0" style="font-size:clamp(1.5rem,3vw,3rem)">⚠️</span>
+            <p class="s-body text-gray-700 font-semibold">IT-juhi ametikoht on haruldus</p>
           </div>
-          <div class="flex items-center gap-4 p-5 rounded-xl bg-amber-50 border border-amber-200">
-            <span class="text-2xl shrink-0">🔄</span>
-            <p class="text-gray-700 font-semibold">IT-too kõrval ka tunniplaanid, aruanded, ressursside planeerimine</p>
+          <div class="flex items-center s-gap s-p rounded-xl bg-amber-50 border border-amber-200">
+            <span class="shrink-0" style="font-size:clamp(1.5rem,3vw,3rem)">🔄</span>
+            <p class="s-body text-gray-700 font-semibold">IT-too kõrval ka tunniplaanid, aruanded, ressursside planeerimine</p>
           </div>
-          <div class="flex items-center gap-4 p-5 rounded-xl bg-amber-50 border border-amber-200">
-            <span class="text-2xl shrink-0">🔁</span>
-            <p class="text-gray-700 font-semibold">Väikeses kollektiivis on asenduste tagamine raske</p>
+          <div class="flex items-center s-gap s-p rounded-xl bg-amber-50 border border-amber-200">
+            <span class="shrink-0" style="font-size:clamp(1.5rem,3vw,3rem)">🔁</span>
+            <p class="s-body text-gray-700 font-semibold">Väikeses kollektiivis on asenduste tagamine raske</p>
           </div>
         </div>
       </div>
@@ -168,27 +225,27 @@
 
     <!-- SLIDE 6 · IT-organisatsioon -->
     <div class="slide flex-col items-center justify-center h-full bg-white">
-      <div class="max-w-3xl w-full px-14">
-        <p class="text-[#3CBFB8] text-xs tracking-widest uppercase font-semibold mb-3">4. Rollid ja vastutus</p>
-        <h2 class="text-4xl font-bold text-gray-800 mb-6">Mis on IT-organisatsioon?</h2>
-        <div class="p-6 bg-[#f0fbfa] rounded-2xl border-2 border-[#3CBFB8]/30 mb-6">
-          <p class="text-gray-700 text-base leading-relaxed text-center font-medium">IT-organisatsiooni moodustavad <span class="text-[#3CBFB8] font-bold">kõik</span> infosüsteemi too tagamises ja arendamises <span class="text-[#3CBFB8] font-bold">olulist rolli mängivad töötajad.</span></p>
+      <div class="sc">
+        <p class="s-label text-[#3CBFB8] uppercase font-semibold s-mb-s">4. Rollid ja vastutus</p>
+        <h2 class="s-h2 font-bold text-gray-800 s-mb-s">Mis on IT-organisatsioon?</h2>
+        <div class="s-p bg-[#f0fbfa] rounded-2xl border-2 border-[#3CBFB8]/30 s-mb-m text-center">
+          <p class="s-body text-gray-700 font-medium">IT-organisatsiooni moodustavad <span class="text-[#3CBFB8] font-bold">kõik</span> infosüsteemi too tagamises ja arendamises <span class="text-[#3CBFB8] font-bold">olulist rolli mängivad töötajad.</span></p>
         </div>
-        <div class="grid grid-cols-3 gap-4">
-          <div class="p-4 bg-gray-50 rounded-xl text-center border border-gray-100">
-            <p class="text-3xl mb-2">🖥️</p>
-            <p class="text-sm font-bold text-gray-700 mb-1">IT-spetsialistid</p>
-            <p class="text-xs text-gray-500">Kasutajatugi, süsteemiülem, IT-juht</p>
+        <div class="s-grid-3">
+          <div class="s-p bg-gray-50 rounded-xl text-center border border-gray-100">
+            <p style="font-size:clamp(2rem,4vw,4rem)" class="s-mb-s">🖥️</p>
+            <p class="s-body font-bold text-gray-700 s-mb-s">IT-spetsialistid</p>
+            <p class="s-xs text-gray-500">Kasutajatugi, süsteemiülem, IT-juht</p>
           </div>
-          <div class="p-4 bg-gray-50 rounded-xl text-center border border-gray-100">
-            <p class="text-3xl mb-2">🎓</p>
-            <p class="text-sm font-bold text-gray-700 mb-1">Pedagoogid</p>
-            <p class="text-xs text-gray-500">Haridustehnoloog, arvutiõpetaja, rakenduste peakasutajad</p>
+          <div class="s-p bg-gray-50 rounded-xl text-center border border-gray-100">
+            <p style="font-size:clamp(2rem,4vw,4rem)" class="s-mb-s">🎓</p>
+            <p class="s-body font-bold text-gray-700 s-mb-s">Pedagoogid</p>
+            <p class="s-xs text-gray-500">Haridustehnoloog, arvutiõpetaja, rakenduste peakasutajad</p>
           </div>
-          <div class="p-4 bg-gray-50 rounded-xl text-center border border-gray-100">
-            <p class="text-3xl mb-2">🏛️</p>
-            <p class="text-sm font-bold text-gray-700 mb-1">Juhtkond</p>
-            <p class="text-xs text-gray-500">Direktor, õppejuht, haldusjuht</p>
+          <div class="s-p bg-gray-50 rounded-xl text-center border border-gray-100">
+            <p style="font-size:clamp(2rem,4vw,4rem)" class="s-mb-s">🏛️</p>
+            <p class="s-body font-bold text-gray-700 s-mb-s">Juhtkond</p>
+            <p class="s-xs text-gray-500">Direktor, õppejuht, haldusjuht</p>
           </div>
         </div>
       </div>
@@ -196,156 +253,149 @@
 
     <!-- SLIDE 7 · 4.1 Sissejuhatus -->
     <div class="slide flex-col items-center justify-center h-full bg-[#3CBFB8] relative overflow-hidden">
-      <div class="absolute top-0 right-0 w-64 h-64 rounded-full bg-white opacity-10 translate-x-20 -translate-y-20"></div>
-      <div class="absolute bottom-0 left-0 w-40 h-40 rounded-full bg-white opacity-10 -translate-x-12 translate-y-12"></div>
-      <div class="text-center px-12 z-10 max-w-2xl">
-        <p class="text-white/60 text-xs tracking-widest uppercase font-semibold mb-6">Alateema</p>
-        <h1 class="text-6xl font-black text-white leading-tight mb-4">4.1</h1>
-        <h2 class="text-4xl font-bold text-white mb-6">IT-rollide jagunemine</h2>
-        <div class="w-16 h-1 bg-white/40 mx-auto my-6"></div>
-        <p class="text-white/80 text-lg">Rollide skeem, vastutus ja pädevused koolis</p>
+      <div class="absolute top-0 right-0 rounded-full bg-white opacity-10" style="width:38vmin;height:38vmin;transform:translate(38%,-38%)"></div>
+      <div class="absolute bottom-0 left-0 rounded-full bg-white opacity-10" style="width:24vmin;height:24vmin;transform:translate(-32%,32%)"></div>
+      <div class="sc text-center z-10">
+        <p class="s-label text-white/60 uppercase font-semibold s-mb-m">Alateema</p>
+        <h1 class="s-h1 font-black text-white s-mb-s">4.1</h1>
+        <h2 class="s-h2 font-bold text-white s-mb-s">IT-rollide jagunemine</h2>
+        <div class="mx-auto my-[2vw] bg-white/40" style="width:4vw;height:3px"></div>
+        <p class="s-body text-white/80">Rollide skeem, vastutus ja pädevused koolis</p>
       </div>
     </div>
 
     <!-- SLIDE 8 · Org chart -->
     <div class="slide flex-col items-center justify-center h-full bg-gray-950">
-      <div class="max-w-4xl w-full px-10">
-        <p class="text-[#3CBFB8] text-xs tracking-widest uppercase font-semibold mb-3">4.1 IT-rollide jagunemine</p>
-        <h2 class="text-3xl font-bold text-white mb-6">IT-organisatsioon: rollid ja maht</h2>
-        <div class="grid grid-cols-4 gap-3">
-          <!-- Kasutajatugi -->
-          <div class="bg-white/8 rounded-xl p-4 border border-white/10">
-            <p class="text-[#3CBFB8] text-xs font-bold uppercase tracking-wide mb-3">Kasutajatugi</p>
-            <div class="space-y-2">
-              <div class="bg-[#3CBFB8]/20 rounded-lg p-2 text-center">
-                <p class="text-white text-xs font-semibold">Kasutajatoe</p>
-                <p class="text-white text-xs font-semibold">spetsialist</p>
-                <p class="text-[#3CBFB8] text-xs mt-1">0,3-2 ametikohta</p>
-              </div>
+      <div class="sc">
+        <p class="s-label text-[#3CBFB8] uppercase font-semibold s-mb-s">4.1 IT-rollide jagunemine</p>
+        <h2 class="s-h3 font-bold text-white s-mb-m">IT-organisatsioon: rollid ja maht</h2>
+        <div class="s-grid-4">
+          <div class="bg-white/8 rounded-xl s-p border border-white/10">
+            <p class="s-xs text-[#3CBFB8] font-bold uppercase tracking-wide s-mb-s">Kasutajatugi</p>
+            <div class="bg-[#3CBFB8]/20 rounded-lg s-p-s text-center">
+              <p class="s-xs text-white font-semibold">Kasutajatoe spetsialist</p>
+              <p class="s-xs text-[#3CBFB8]" style="margin-top:0.3em">0,3-2 ametikohta</p>
             </div>
           </div>
-          <!-- Süsteemiülema tood -->
-          <div class="bg-white/8 rounded-xl p-4 border border-white/10">
-            <p class="text-[#3CBFB8] text-xs font-bold uppercase tracking-wide mb-3">Süsteemid</p>
-            <div class="space-y-1.5">
-              <div class="bg-white/10 rounded-lg p-1.5 text-center"><p class="text-white text-xs">Süsteemiülem</p><p class="text-[#3CBFB8] text-xs">0,1-1 amet.</p></div>
-              <div class="bg-white/5 rounded-lg p-1 text-center"><p class="text-gray-400 text-xs">Süsteem A haldur</p></div>
-              <div class="bg-white/5 rounded-lg p-1 text-center"><p class="text-gray-400 text-xs">Süsteem B haldur</p></div>
-              <div class="bg-white/5 rounded-lg p-1 text-center"><p class="text-gray-400 text-xs">Süsteem C haldur</p></div>
+          <div class="bg-white/8 rounded-xl s-p border border-white/10">
+            <p class="s-xs text-[#3CBFB8] font-bold uppercase tracking-wide s-mb-s">Süsteemid</p>
+            <div style="display:flex;flex-direction:column;gap:clamp(0.3rem,0.6vw,0.6rem)">
+              <div class="bg-white/10 rounded-lg s-p-s text-center"><p class="s-xs text-white">Süsteemiülem</p><p class="s-xs text-[#3CBFB8]">0,1-1 amet.</p></div>
+              <div class="bg-white/5 rounded-lg s-p-s text-center"><p class="s-xs text-gray-400">Süsteem A haldur</p></div>
+              <div class="bg-white/5 rounded-lg s-p-s text-center"><p class="s-xs text-gray-400">Süsteem B haldur</p></div>
+              <div class="bg-white/5 rounded-lg s-p-s text-center"><p class="s-xs text-gray-400">Süsteem C haldur</p></div>
             </div>
           </div>
-          <!-- Juhtimine -->
-          <div class="bg-white/8 rounded-xl p-4 border border-white/10">
-            <p class="text-[#3CBFB8] text-xs font-bold uppercase tracking-wide mb-3">Juhtimine</p>
-            <div class="space-y-1.5">
-              <div class="bg-[#3CBFB8]/20 rounded-lg p-1.5 text-center"><p class="text-white text-xs font-semibold">IT-juht</p><p class="text-[#3CBFB8] text-xs">0,1-0,5 amet.</p></div>
-              <div class="bg-white/10 rounded-lg p-1.5 text-center"><p class="text-white text-xs">Turbejuht</p><p class="text-[#3CBFB8] text-xs">0,1-0,3 amet.</p></div>
-              <div class="bg-white/10 rounded-lg p-1.5 text-center"><p class="text-white text-xs">Projektijuht</p><p class="text-[#3CBFB8] text-xs">0,3-0,5 amet.</p></div>
-              <div class="bg-white/5 rounded-lg p-1.5 text-center"><p class="text-gray-400 text-xs">Juhtkond</p><p class="text-[#3CBFB8] text-xs">0,05 amet.</p></div>
+          <div class="bg-white/8 rounded-xl s-p border border-white/10">
+            <p class="s-xs text-[#3CBFB8] font-bold uppercase tracking-wide s-mb-s">Juhtimine</p>
+            <div style="display:flex;flex-direction:column;gap:clamp(0.3rem,0.6vw,0.6rem)">
+              <div class="bg-[#3CBFB8]/20 rounded-lg s-p-s text-center"><p class="s-xs text-white font-semibold">IT-juht</p><p class="s-xs text-[#3CBFB8]">0,1-0,5 amet.</p></div>
+              <div class="bg-white/10 rounded-lg s-p-s text-center"><p class="s-xs text-white">Turbejuht</p><p class="s-xs text-[#3CBFB8]">0,1-0,3 amet.</p></div>
+              <div class="bg-white/10 rounded-lg s-p-s text-center"><p class="s-xs text-white">Projektijuht</p><p class="s-xs text-[#3CBFB8]">0,3-0,5 amet.</p></div>
+              <div class="bg-white/5 rounded-lg s-p-s text-center"><p class="s-xs text-gray-400">Juhtkond</p><p class="s-xs text-[#3CBFB8]">0,05 amet.</p></div>
             </div>
           </div>
-          <!-- Spetsialistid -->
-          <div class="bg-white/8 rounded-xl p-4 border border-white/10">
-            <p class="text-[#3CBFB8] text-xs font-bold uppercase tracking-wide mb-3">Spetsialistid</p>
-            <div class="space-y-1.5">
-              <div class="bg-white/10 rounded-lg p-1.5 text-center"><p class="text-white text-xs">Haridustehnoloog</p><p class="text-[#3CBFB8] text-xs">0,3-1 amet.</p></div>
-              <div class="bg-white/5 rounded-lg p-1 text-center"><p class="text-gray-400 text-xs">Veebitoimetaja</p></div>
-              <div class="bg-white/5 rounded-lg p-1 text-center"><p class="text-gray-400 text-xs">Arvutiõpetaja</p></div>
-              <div class="bg-white/5 rounded-lg p-1 text-center"><p class="text-gray-400 text-xs">Rakenduse peakasutajad</p></div>
+          <div class="bg-white/8 rounded-xl s-p border border-white/10">
+            <p class="s-xs text-[#3CBFB8] font-bold uppercase tracking-wide s-mb-s">Spetsialistid</p>
+            <div style="display:flex;flex-direction:column;gap:clamp(0.3rem,0.6vw,0.6rem)">
+              <div class="bg-white/10 rounded-lg s-p-s text-center"><p class="s-xs text-white">Haridustehnoloog</p><p class="s-xs text-[#3CBFB8]">0,3-1 amet.</p></div>
+              <div class="bg-white/5 rounded-lg s-p-s text-center"><p class="s-xs text-gray-400">Veebitoimetaja</p></div>
+              <div class="bg-white/5 rounded-lg s-p-s text-center"><p class="s-xs text-gray-400">Arvutiõpetaja</p></div>
+              <div class="bg-white/5 rounded-lg s-p-s text-center"><p class="s-xs text-gray-400">Rakenduse peakasutajad</p></div>
             </div>
           </div>
         </div>
-        <div class="flex gap-4 mt-4 justify-center">
-          <div class="flex items-center gap-2"><span class="w-3 h-3 rounded-full bg-[#3CBFB8]/60"></span><span class="text-gray-400 text-xs">Kooli IT-ekspert</span></div>
-          <div class="flex items-center gap-2"><span class="w-3 h-3 rounded-full bg-white/20"></span><span class="text-gray-400 text-xs">Kooli töötaja</span></div>
-          <div class="flex items-center gap-2"><span class="w-3 h-3 rounded-full border border-white/40"></span><span class="text-gray-400 text-xs">Väline IT-ekspert</span></div>
+        <div class="flex s-gap justify-center" style="margin-top:clamp(0.75rem,1.5vw,1.5rem)">
+          <div class="flex items-center s-gap-s"><span class="rounded-full bg-[#3CBFB8]/60" style="width:0.8vw;height:0.8vw;min-width:8px;min-height:8px"></span><span class="s-xs text-gray-400">Kooli IT-ekspert</span></div>
+          <div class="flex items-center s-gap-s"><span class="rounded-full bg-white/20" style="width:0.8vw;height:0.8vw;min-width:8px;min-height:8px"></span><span class="s-xs text-gray-400">Kooli töötaja</span></div>
+          <div class="flex items-center s-gap-s"><span class="rounded-full border border-white/40" style="width:0.8vw;height:0.8vw;min-width:8px;min-height:8px"></span><span class="s-xs text-gray-400">Väline IT-ekspert</span></div>
         </div>
       </div>
     </div>
 
     <!-- SLIDE 9 · Kasutajatoe spetsialist -->
     <div class="slide flex-col items-center justify-center h-full bg-white">
-      <div class="max-w-2xl w-full px-14">
-        <p class="text-[#3CBFB8] text-xs tracking-widest uppercase font-semibold mb-4">4.1 IT-rollide jagunemine</p>
-        <h2 class="text-5xl font-black text-gray-800 mb-3">Kasutajatoe spetsialist</h2>
-        <p class="text-gray-400 text-sm mb-8">Kõige nähtavam IT-roll koolis</p>
-        <div class="flex flex-wrap gap-2 mb-8">
-          <span class="px-4 py-2 bg-[#f0fbfa] border border-[#3CBFB8]/30 rounded-full text-sm font-medium text-gray-700">Tööde registreerimine</span>
-          <span class="px-4 py-2 bg-[#f0fbfa] border border-[#3CBFB8]/30 rounded-full text-sm font-medium text-gray-700">Seadmete haldus</span>
-          <span class="px-4 py-2 bg-[#f0fbfa] border border-[#3CBFB8]/30 rounded-full text-sm font-medium text-gray-700">Kasutajate juhendamine</span>
-          <span class="px-4 py-2 bg-[#f0fbfa] border border-[#3CBFB8]/30 rounded-full text-sm font-medium text-gray-700">Remont &amp; ostmine</span>
-          <span class="px-4 py-2 bg-[#f0fbfa] border border-[#3CBFB8]/30 rounded-full text-sm font-medium text-gray-700">Arvestuse pidamine</span>
+      <div class="sc">
+        <p class="s-label text-[#3CBFB8] uppercase font-semibold s-mb-s">4.1 IT-rollide jagunemine</p>
+        <h2 class="s-role font-black text-gray-800 s-mb-s">Kasutajatoe spetsialist</h2>
+        <p class="s-sub text-gray-400 s-mb-m">Kõige nähtavam IT-roll koolis</p>
+        <div class="flex flex-wrap s-gap-s s-mb-m">
+          <span class="s-pill bg-[#f0fbfa] border border-[#3CBFB8]/30 font-medium text-gray-700">Tööde registreerimine</span>
+          <span class="s-pill bg-[#f0fbfa] border border-[#3CBFB8]/30 font-medium text-gray-700">Seadmete haldus</span>
+          <span class="s-pill bg-[#f0fbfa] border border-[#3CBFB8]/30 font-medium text-gray-700">Kasutajate juhendamine</span>
+          <span class="s-pill bg-[#f0fbfa] border border-[#3CBFB8]/30 font-medium text-gray-700">Remont &amp; ostmine</span>
+          <span class="s-pill bg-[#f0fbfa] border border-[#3CBFB8]/30 font-medium text-gray-700">Arvestuse pidamine</span>
         </div>
-        <div class="flex items-center gap-4">
-          <span class="px-5 py-2.5 bg-[#3CBFB8] text-white font-bold rounded-xl text-base">0,3 - 2 ametikohta</span>
-          <span class="text-gray-400 text-sm">Vaja igas koolis</span>
+        <div class="flex items-center s-gap">
+          <span class="s-badge bg-[#3CBFB8] text-white font-bold">0,3 - 2 ametikohta</span>
+          <span class="s-sub text-gray-400">Vaja igas koolis</span>
         </div>
       </div>
     </div>
 
     <!-- SLIDE 10 · Süsteemiülem -->
     <div class="slide flex-col items-center justify-center h-full bg-white">
-      <div class="max-w-2xl w-full px-14">
-        <p class="text-[#3CBFB8] text-xs tracking-widest uppercase font-semibold mb-4">4.1 IT-rollide jagunemine</p>
-        <h2 class="text-5xl font-black text-gray-800 mb-3">Süsteemiülem</h2>
-        <p class="text-gray-400 text-sm mb-8">Iga tehnoloogia vajab spetsiifilisi teadmisi</p>
-        <div class="flex flex-wrap gap-2 mb-8">
-          <span class="px-4 py-2 bg-[#f0fbfa] border border-[#3CBFB8]/30 rounded-full text-sm font-medium text-gray-700">Serverite haldus</span>
-          <span class="px-4 py-2 bg-[#f0fbfa] border border-[#3CBFB8]/30 rounded-full text-sm font-medium text-gray-700">Süsteemide monitooring</span>
+      <div class="sc">
+        <p class="s-label text-[#3CBFB8] uppercase font-semibold s-mb-s">4.1 IT-rollide jagunemine</p>
+        <h2 class="s-role font-black text-gray-800 s-mb-s">Süsteemiülem</h2>
+        <p class="s-sub text-gray-400 s-mb-m">Iga tehnoloogia vajab spetsiifilisi teadmisi</p>
+        <div class="flex flex-wrap s-gap-s s-mb-m">
+          <span class="s-pill bg-[#f0fbfa] border border-[#3CBFB8]/30 font-medium text-gray-700">Serverite haldus</span>
+          <span class="s-pill bg-[#f0fbfa] border border-[#3CBFB8]/30 font-medium text-gray-700">Süsteemide monitooring</span>
         </div>
-        <div class="flex items-center gap-4">
-          <span class="px-5 py-2.5 bg-[#3CBFB8] text-white font-bold rounded-xl text-base">0,1 - 1 ametikohta</span>
-          <span class="text-gray-400 text-sm">Sageli mõistlik teenust sisse osta</span>
+        <div class="flex items-center s-gap">
+          <span class="s-badge bg-[#3CBFB8] text-white font-bold">0,1 - 1 ametikohta</span>
+          <span class="s-sub text-gray-400">Sageli mõistlik teenust sisse osta</span>
         </div>
       </div>
     </div>
 
     <!-- SLIDE 11 · IT-juht -->
     <div class="slide flex-col items-center justify-center h-full bg-white">
-      <div class="max-w-2xl w-full px-14">
-        <p class="text-[#3CBFB8] text-xs tracking-widest uppercase font-semibold mb-4">4.1 IT-rollide jagunemine</p>
-        <h2 class="text-5xl font-black text-gray-800 mb-3">IT-juht</h2>
-        <p class="text-gray-400 text-sm mb-8">Strateegilise IT-vaate omaja</p>
-        <div class="flex flex-wrap gap-2 mb-8">
-          <span class="px-4 py-2 bg-[#f0fbfa] border border-[#3CBFB8]/30 rounded-full text-sm font-medium text-gray-700">Arengu planeerimine</span>
-          <span class="px-4 py-2 bg-[#f0fbfa] border border-[#3CBFB8]/30 rounded-full text-sm font-medium text-gray-700">Eelarve</span>
-          <span class="px-4 py-2 bg-[#f0fbfa] border border-[#3CBFB8]/30 rounded-full text-sm font-medium text-gray-700">Meeskonna juhtimine</span>
-          <span class="px-4 py-2 bg-[#f0fbfa] border border-[#3CBFB8]/30 rounded-full text-sm font-medium text-gray-700">Partnerite koostöö</span>
-          <span class="px-4 py-2 bg-[#f0fbfa] border border-[#3CBFB8]/30 rounded-full text-sm font-medium text-gray-700">Juhtkonna nõustamine</span>
+      <div class="sc">
+        <p class="s-label text-[#3CBFB8] uppercase font-semibold s-mb-s">4.1 IT-rollide jagunemine</p>
+        <h2 class="s-role font-black text-gray-800 s-mb-s">IT-juht</h2>
+        <p class="s-sub text-gray-400 s-mb-m">Strateegilise IT-vaate omaja</p>
+        <div class="flex flex-wrap s-gap-s s-mb-m">
+          <span class="s-pill bg-[#f0fbfa] border border-[#3CBFB8]/30 font-medium text-gray-700">Arengu planeerimine</span>
+          <span class="s-pill bg-[#f0fbfa] border border-[#3CBFB8]/30 font-medium text-gray-700">Eelarve</span>
+          <span class="s-pill bg-[#f0fbfa] border border-[#3CBFB8]/30 font-medium text-gray-700">Meeskonna juhtimine</span>
+          <span class="s-pill bg-[#f0fbfa] border border-[#3CBFB8]/30 font-medium text-gray-700">Partnerite koostöö</span>
+          <span class="s-pill bg-[#f0fbfa] border border-[#3CBFB8]/30 font-medium text-gray-700">Juhtkonna nõustamine</span>
         </div>
-        <div class="flex items-center gap-4">
-          <span class="px-5 py-2.5 bg-[#3CBFB8] text-white font-bold rounded-xl text-base">0,1 - 0,5 ametikohta</span>
-          <span class="text-gray-400 text-sm">Rohkem aktiivsel arenguperiooodil</span>
+        <div class="flex items-center s-gap">
+          <span class="s-badge bg-[#3CBFB8] text-white font-bold">0,1 - 0,5 ametikohta</span>
+          <span class="s-sub text-gray-400">Rohkem aktiivsel arenguperiooodil</span>
         </div>
       </div>
     </div>
 
     <!-- SLIDE 12 · Turbejuht + IT koostööpartner -->
     <div class="slide flex-col items-center justify-center h-full bg-white">
-      <div class="max-w-3xl w-full px-14">
-        <p class="text-[#3CBFB8] text-xs tracking-widest uppercase font-semibold mb-6">4.1 IT-rollide jagunemine</p>
-        <div class="grid grid-cols-2 gap-6">
-          <div class="p-6 bg-[#f0fbfa] rounded-2xl border border-[#3CBFB8]/20 flex flex-col gap-4">
-            <p class="font-black text-gray-800 text-2xl">🔒 Turbejuht</p>
-            <div class="flex flex-wrap gap-2">
-              <span class="px-3 py-1.5 bg-white border border-[#3CBFB8]/30 rounded-full text-xs font-medium text-gray-700">Turvameetmed</span>
-              <span class="px-3 py-1.5 bg-white border border-[#3CBFB8]/30 rounded-full text-xs font-medium text-gray-700">Teadlikkuse tõstmine</span>
-              <span class="px-3 py-1.5 bg-white border border-[#3CBFB8]/30 rounded-full text-xs font-medium text-gray-700">Järelevalve</span>
+      <div class="sc">
+        <p class="s-label text-[#3CBFB8] uppercase font-semibold s-mb-m">4.1 IT-rollide jagunemine</p>
+        <div class="s-grid-2" style="height:clamp(14rem,55vh,55vh)">
+          <div class="s-p bg-[#f0fbfa] rounded-2xl border border-[#3CBFB8]/20 flex flex-col s-gap">
+            <p class="s-h3 font-black text-gray-800">🔒 Turbejuht</p>
+            <div class="flex flex-wrap s-gap-s">
+              <span class="s-pill bg-white border border-[#3CBFB8]/30 font-medium text-gray-700">Turvameetmed</span>
+              <span class="s-pill bg-white border border-[#3CBFB8]/30 font-medium text-gray-700">Teadlikkuse tõstmine</span>
+              <span class="s-pill bg-white border border-[#3CBFB8]/30 font-medium text-gray-700">Järelevalve</span>
             </div>
-            <div class="mt-auto flex items-center gap-3">
-              <span class="px-4 py-2 bg-[#3CBFB8] text-white font-bold rounded-lg text-sm">0,1-0,3 amet.</span>
-              <span class="text-xs text-gray-400">Üldvastutus direktoril</span>
+            <div class="mt-auto flex items-center s-gap">
+              <span class="s-badge-s bg-[#3CBFB8] text-white font-bold">0,1-0,3 amet.</span>
+              <span class="s-xs text-gray-400">Üldvastutus direktoril</span>
             </div>
           </div>
-          <div class="p-6 bg-[#f0fbfa] rounded-2xl border border-[#3CBFB8]/20 flex flex-col gap-4">
-            <p class="font-black text-gray-800 text-2xl">🤝 IT koostööpartner</p>
-            <div class="flex flex-wrap gap-2">
-              <span class="px-3 py-1.5 bg-white border border-[#3CBFB8]/30 rounded-full text-xs font-medium text-gray-700">Spetsiifiline kompetents</span>
-              <span class="px-3 py-1.5 bg-white border border-[#3CBFB8]/30 rounded-full text-xs font-medium text-gray-700">Serverite haldus</span>
-              <span class="px-3 py-1.5 bg-white border border-[#3CBFB8]/30 rounded-full text-xs font-medium text-gray-700">Tarkvara arendus</span>
+          <div class="s-p bg-[#f0fbfa] rounded-2xl border border-[#3CBFB8]/20 flex flex-col s-gap">
+            <p class="s-h3 font-black text-gray-800">🤝 IT koostööpartner</p>
+            <div class="flex flex-wrap s-gap-s">
+              <span class="s-pill bg-white border border-[#3CBFB8]/30 font-medium text-gray-700">Spetsiifiline kompetents</span>
+              <span class="s-pill bg-white border border-[#3CBFB8]/30 font-medium text-gray-700">Serverite haldus</span>
+              <span class="s-pill bg-white border border-[#3CBFB8]/30 font-medium text-gray-700">Tarkvara arendus</span>
             </div>
             <div class="mt-auto">
-              <span class="px-4 py-2 bg-amber-100 border border-amber-200 text-amber-700 font-bold rounded-lg text-xs">Oigete partnerite valik saastab</span>
+              <span class="s-badge-s bg-amber-100 border border-amber-200 text-amber-700 font-bold">Oigete partnerite valik saastab</span>
             </div>
           </div>
         </div>
@@ -354,34 +404,34 @@
 
     <!-- SLIDE 13 · Juhtkond + Veebitoimetaja + Projektijuht -->
     <div class="slide flex-col items-center justify-center h-full bg-white">
-      <div class="max-w-3xl w-full px-14">
-        <p class="text-[#3CBFB8] text-xs tracking-widest uppercase font-semibold mb-6">4.1 IT-rollide jagunemine</p>
-        <div class="grid grid-cols-3 gap-5">
-          <div class="p-6 bg-[#f0fbfa] rounded-2xl border border-[#3CBFB8]/20 flex flex-col gap-4">
-            <p class="font-black text-gray-800 text-xl">🏛️ Juhtkond</p>
-            <div class="flex flex-col gap-1.5">
-              <span class="text-sm text-gray-600">Eelarve kinnitamine</span>
-              <span class="text-sm text-gray-600">Prioriteetide määramine</span>
-              <span class="text-sm text-gray-600">Tegevuskava hindamine</span>
+      <div class="sc">
+        <p class="s-label text-[#3CBFB8] uppercase font-semibold s-mb-m">4.1 IT-rollide jagunemine</p>
+        <div class="s-grid-3" style="height:clamp(14rem,55vh,55vh)">
+          <div class="s-p bg-[#f0fbfa] rounded-2xl border border-[#3CBFB8]/20 flex flex-col s-gap">
+            <p class="s-h3 font-black text-gray-800">🏛️ Juhtkond</p>
+            <div style="display:flex;flex-direction:column;gap:clamp(0.4rem,0.8vw,0.8rem)">
+              <span class="s-body text-gray-600">Eelarve kinnitamine</span>
+              <span class="s-body text-gray-600">Prioriteetide määramine</span>
+              <span class="s-body text-gray-600">Tegevuskava hindamine</span>
             </div>
-            <span class="mt-auto self-start px-3 py-1.5 bg-[#3CBFB8] text-white font-bold rounded-lg text-xs">0,05 amet.</span>
+            <span class="mt-auto self-start s-badge-s bg-[#3CBFB8] text-white font-bold">0,05 amet.</span>
           </div>
-          <div class="p-6 bg-[#f0fbfa] rounded-2xl border border-[#3CBFB8]/20 flex flex-col gap-4">
-            <p class="font-black text-gray-800 text-xl">🌐 Veebitoimetaja</p>
-            <div class="flex flex-col gap-1.5">
-              <span class="text-sm text-gray-600">Veebi sisu ja vorm</span>
-              <span class="text-xs text-gray-400">IT-haridust ei nõuta</span>
+          <div class="s-p bg-[#f0fbfa] rounded-2xl border border-[#3CBFB8]/20 flex flex-col s-gap">
+            <p class="s-h3 font-black text-gray-800">🌐 Veebitoimetaja</p>
+            <div style="display:flex;flex-direction:column;gap:clamp(0.4rem,0.8vw,0.8rem)">
+              <span class="s-body text-gray-600">Veebi sisu ja vorm</span>
+              <span class="s-sub text-gray-400">IT-haridust ei nõuta</span>
             </div>
-            <span class="mt-auto self-start px-3 py-1.5 bg-[#3CBFB8] text-white font-bold rounded-lg text-xs">0,1-0,3 amet.</span>
+            <span class="mt-auto self-start s-badge-s bg-[#3CBFB8] text-white font-bold">0,1-0,3 amet.</span>
           </div>
-          <div class="p-6 bg-[#f0fbfa] rounded-2xl border border-[#3CBFB8]/20 flex flex-col gap-4">
-            <p class="font-black text-gray-800 text-xl">📋 Projektijuht</p>
-            <div class="flex flex-col gap-1.5">
-              <span class="text-sm text-gray-600">Projektide läbiviimine</span>
-              <span class="text-sm text-gray-600">Vajaduste analüüs</span>
-              <span class="text-sm text-gray-600">Kooli huvide kaitse</span>
+          <div class="s-p bg-[#f0fbfa] rounded-2xl border border-[#3CBFB8]/20 flex flex-col s-gap">
+            <p class="s-h3 font-black text-gray-800">📋 Projektijuht</p>
+            <div style="display:flex;flex-direction:column;gap:clamp(0.4rem,0.8vw,0.8rem)">
+              <span class="s-body text-gray-600">Projektide läbiviimine</span>
+              <span class="s-body text-gray-600">Vajaduste analüüs</span>
+              <span class="s-body text-gray-600">Kooli huvide kaitse</span>
             </div>
-            <span class="mt-auto self-start px-3 py-1.5 bg-[#3CBFB8] text-white font-bold rounded-lg text-xs">0,3-0,5 amet.</span>
+            <span class="mt-auto self-start s-badge-s bg-[#3CBFB8] text-white font-bold">0,3-0,5 amet.</span>
           </div>
         </div>
       </div>
@@ -389,35 +439,35 @@
 
     <!-- SLIDE 14 · Rakenduse peakasutaja + Haridustehnoloog + Arvutiõpetaja -->
     <div class="slide flex-col items-center justify-center h-full bg-white">
-      <div class="max-w-3xl w-full px-14">
-        <p class="text-[#3CBFB8] text-xs tracking-widest uppercase font-semibold mb-6">4.1 IT-rollide jagunemine</p>
-        <div class="grid grid-cols-3 gap-5">
-          <div class="p-6 bg-[#f0fbfa] rounded-2xl border border-[#3CBFB8]/20 flex flex-col gap-4">
-            <p class="font-black text-gray-800 text-xl">📱 Rakenduse peakasutaja</p>
-            <div class="flex flex-col gap-1.5">
-              <span class="text-sm text-gray-600">Kasutajate koolitamine</span>
-              <span class="text-sm text-gray-600">Kasutajaõigused</span>
-              <span class="text-sm text-gray-600">Arendussoovide kogumine</span>
+      <div class="sc">
+        <p class="s-label text-[#3CBFB8] uppercase font-semibold s-mb-m">4.1 IT-rollide jagunemine</p>
+        <div class="s-grid-3" style="height:clamp(14rem,55vh,55vh)">
+          <div class="s-p bg-[#f0fbfa] rounded-2xl border border-[#3CBFB8]/20 flex flex-col s-gap">
+            <p class="s-h3 font-black text-gray-800">📱 Rakenduse peakasutaja</p>
+            <div style="display:flex;flex-direction:column;gap:clamp(0.4rem,0.8vw,0.8rem)">
+              <span class="s-body text-gray-600">Kasutajate koolitamine</span>
+              <span class="s-body text-gray-600">Kasutajaõigused</span>
+              <span class="s-body text-gray-600">Arendussoovide kogumine</span>
             </div>
-            <span class="mt-auto self-start px-3 py-1.5 bg-[#3CBFB8] text-white font-bold rounded-lg text-xs">0,05 amet./rakendus</span>
+            <span class="mt-auto self-start s-badge-s bg-[#3CBFB8] text-white font-bold">0,05 amet./rakendus</span>
           </div>
-          <div class="p-6 bg-[#f0fbfa] rounded-2xl border border-[#3CBFB8]/20 flex flex-col gap-4">
-            <p class="font-black text-gray-800 text-xl">🖥️ Haridustehnoloog</p>
-            <div class="flex flex-col gap-1.5">
-              <span class="text-sm text-gray-600">E-õppe arendamine</span>
-              <span class="text-sm text-gray-600">Õpitarkvara koordineerimine</span>
-              <span class="text-sm text-gray-600">Õpetajate juhendamine</span>
+          <div class="s-p bg-[#f0fbfa] rounded-2xl border border-[#3CBFB8]/20 flex flex-col s-gap">
+            <p class="s-h3 font-black text-gray-800">🖥️ Haridustehnoloog</p>
+            <div style="display:flex;flex-direction:column;gap:clamp(0.4rem,0.8vw,0.8rem)">
+              <span class="s-body text-gray-600">E-õppe arendamine</span>
+              <span class="s-body text-gray-600">Õpitarkvara koordineerimine</span>
+              <span class="s-body text-gray-600">Õpetajate juhendamine</span>
             </div>
-            <span class="mt-auto self-start px-3 py-1.5 bg-[#3CBFB8] text-white font-bold rounded-lg text-xs">0,3-1 amet.</span>
+            <span class="mt-auto self-start s-badge-s bg-[#3CBFB8] text-white font-bold">0,3-1 amet.</span>
           </div>
-          <div class="p-6 bg-[#f0fbfa] rounded-2xl border border-[#3CBFB8]/20 flex flex-col gap-4">
-            <p class="font-black text-gray-800 text-xl">📚 Arvutiõpetaja</p>
-            <div class="flex flex-col gap-1.5">
-              <span class="text-sm text-gray-600">Arvutiõpetuse tunnid</span>
-              <span class="text-sm text-gray-600">IT-huvitegevus</span>
-              <span class="text-xs text-gray-400">Sageli saab lisaks IT-ülesandeid</span>
+          <div class="s-p bg-[#f0fbfa] rounded-2xl border border-[#3CBFB8]/20 flex flex-col s-gap">
+            <p class="s-h3 font-black text-gray-800">📚 Arvutiõpetaja</p>
+            <div style="display:flex;flex-direction:column;gap:clamp(0.4rem,0.8vw,0.8rem)">
+              <span class="s-body text-gray-600">Arvutiõpetuse tunnid</span>
+              <span class="s-body text-gray-600">IT-huvitegevus</span>
+              <span class="s-sub text-gray-400">Sageli saab lisaks IT-ülesandeid</span>
             </div>
-            <span class="mt-auto self-start px-3 py-1.5 bg-gray-200 text-gray-600 font-bold rounded-lg text-xs">Põhitöö: õpetamine</span>
+            <span class="mt-auto self-start s-badge-s bg-gray-200 text-gray-600 font-bold">Põhitöö: õpetamine</span>
           </div>
         </div>
       </div>
@@ -425,21 +475,21 @@
 
     <!-- SLIDE 15 · Olulised põhimõtted -->
     <div class="slide flex-col items-center justify-center h-full bg-gray-950">
-      <div class="max-w-3xl w-full px-14">
-        <p class="text-[#3CBFB8] text-xs tracking-widest uppercase font-semibold mb-3">4.1 IT-rollide jagunemine</p>
-        <h2 class="text-4xl font-bold text-white mb-10">Olulised põhimõtted</h2>
-        <div class="space-y-4">
-          <div class="flex items-center gap-5 p-5 bg-white/5 rounded-2xl border border-white/10">
-            <span class="text-2xl shrink-0">✅</span>
-            <p class="font-bold text-white text-lg">Kõik rollid peavad olema kaetud</p>
+      <div class="sc">
+        <p class="s-label text-[#3CBFB8] uppercase font-semibold s-mb-s">4.1 IT-rollide jagunemine</p>
+        <h2 class="s-h2 font-bold text-white s-mb-m">Olulised põhimõtted</h2>
+        <div style="display:flex;flex-direction:column;gap:clamp(0.75rem,1.5vw,1.5rem)">
+          <div class="flex items-center s-gap s-p bg-white/5 rounded-2xl border border-white/10">
+            <span class="shrink-0" style="font-size:clamp(1.5rem,3vw,3rem)">✅</span>
+            <p class="s-body font-bold text-white">Kõik rollid peavad olema kaetud</p>
           </div>
-          <div class="flex items-center gap-5 p-5 bg-white/5 rounded-2xl border border-white/10">
-            <span class="text-2xl shrink-0">👥</span>
-            <p class="font-bold text-white text-lg">Rollid jagada 1-2 inimese vahel</p>
+          <div class="flex items-center s-gap s-p bg-white/5 rounded-2xl border border-white/10">
+            <span class="shrink-0" style="font-size:clamp(1.5rem,3vw,3rem)">👥</span>
+            <p class="s-body font-bold text-white">Rollid jagada 1-2 inimese vahel</p>
           </div>
-          <div class="flex items-center gap-5 p-5 bg-white/5 rounded-2xl border border-white/10">
-            <span class="text-2xl shrink-0">🛒</span>
-            <p class="font-bold text-white text-lg">Kõiki IT-teenuseid saab sisse osta</p>
+          <div class="flex items-center s-gap s-p bg-white/5 rounded-2xl border border-white/10">
+            <span class="shrink-0" style="font-size:clamp(1.5rem,3vw,3rem)">🛒</span>
+            <p class="s-body font-bold text-white">Kõiki IT-teenuseid saab sisse osta</p>
           </div>
         </div>
       </div>
@@ -447,32 +497,32 @@
 
     <!-- SLIDE 16 · Hea tava näide -->
     <div class="slide flex-col items-center justify-center h-full bg-white">
-      <div class="max-w-3xl w-full px-14">
-        <p class="text-[#3CBFB8] text-xs tracking-widest uppercase font-semibold mb-3">Hea tava näide</p>
-        <h2 class="text-3xl font-bold text-gray-800 mb-6">IT-arengu ja igapäevatöö süsteemne juhtimine</h2>
+      <div class="sc">
+        <p class="s-label text-[#3CBFB8] uppercase font-semibold s-mb-s">Hea tava näide</p>
+        <h2 class="s-h2 font-bold text-gray-800 s-mb-m">IT-arengu ja igapäevatöö süsteemne juhtimine</h2>
         <div class="overflow-hidden rounded-2xl border border-gray-100 shadow-sm">
-          <table class="w-full text-sm">
+          <table class="w-full">
             <tbody>
               <tr class="border-b border-gray-100">
-                <td class="px-5 py-3 bg-gray-50 font-semibold text-gray-600 w-1/3">Kool</td>
-                <td class="px-5 py-3 text-gray-700">Tallinna Reaalkool, põhikool-gümnaasium<br><span class="text-gray-400 text-xs">õpetajaid 63, õpilasi 963</span></td>
+                <td class="s-p bg-gray-50 font-semibold text-gray-600 s-body" style="width:22%">Kool</td>
+                <td class="s-p s-body text-gray-700">Tallinna Reaalkool, põhikool-gümnaasium<br><span class="s-xs text-gray-400">õpetajaid 63, õpilasi 963</span></td>
               </tr>
               <tr class="border-b border-gray-100">
-                <td class="px-5 py-3 bg-gray-50 font-semibold text-gray-600">Idee</td>
-                <td class="px-5 py-3 text-gray-700 font-medium">IT juhtimise töörühm (kollokvium)</td>
+                <td class="s-p bg-gray-50 font-semibold text-gray-600 s-body">Idee</td>
+                <td class="s-p s-body text-gray-700 font-medium">IT juhtimise töörühm (kollokvium)</td>
               </tr>
               <tr class="border-b border-gray-100">
-                <td class="px-5 py-3 bg-gray-50 font-semibold text-gray-600">Algus</td>
-                <td class="px-5 py-3 text-gray-700"><strong>2004. a</strong> &mdash; direktor, õppejuht, arendusjuht, haldusjuht, IT süsteemiülem, IT tugiisik, haridustehnoloog</td>
+                <td class="s-p bg-gray-50 font-semibold text-gray-600 s-body">Algus</td>
+                <td class="s-p s-body text-gray-700"><strong>2004. a</strong> &mdash; direktor, õppejuht, arendusjuht, haldusjuht, IT süsteemiülem, IT tugiisik, haridustehnoloog</td>
               </tr>
               <tr class="border-b border-gray-100">
-                <td class="px-5 py-3 bg-gray-50 font-semibold text-gray-600">Kasu</td>
-                <td class="px-5 py-3 text-gray-700">Süsteemne areng &middot; juhtkond informeeritud &middot; protokollid kõigile EKIS-s</td>
+                <td class="s-p bg-gray-50 font-semibold text-gray-600 s-body">Kasu</td>
+                <td class="s-p s-body text-gray-700">Süsteemne areng &middot; juhtkond informeeritud &middot; protokollid kõigile EKIS-s</td>
               </tr>
               <tr>
-                <td class="px-5 py-3 bg-gray-50 font-semibold text-gray-600">Edutegur</td>
-                <td class="px-5 py-3">
-                  <span class="inline-block bg-[#3CBFB8] text-white text-xs font-bold px-3 py-1 rounded-full">Direktori eestvedamine</span>
+                <td class="s-p bg-gray-50 font-semibold text-gray-600 s-body">Edutegur</td>
+                <td class="s-p">
+                  <span class="s-pill bg-[#3CBFB8] text-white font-bold">Direktori eestvedamine</span>
                 </td>
               </tr>
             </tbody>
@@ -483,27 +533,27 @@
 
     <!-- SLIDE 17 · Kokkuvõte -->
     <div class="slide flex-col items-center justify-center h-full bg-[#3CBFB8] relative overflow-hidden">
-      <div class="absolute top-0 right-0 w-80 h-80 rounded-full bg-white opacity-10 translate-x-28 -translate-y-28"></div>
-      <div class="absolute bottom-0 left-0 w-56 h-56 rounded-full bg-white opacity-10 -translate-x-20 translate-y-20"></div>
-      <div class="max-w-2xl w-full px-14 z-10">
-        <p class="text-white/60 text-xs tracking-widest uppercase font-semibold mb-6 text-center">Kokkuvõte</p>
-        <h2 class="text-4xl font-black text-white mb-8 text-center">Võtmesõnumid</h2>
-        <div class="space-y-4">
-          <div class="flex items-center gap-4 p-4 bg-white/20 rounded-xl">
-            <span class="text-2xl shrink-0">🎯</span>
-            <p class="text-white font-semibold">Kõik IT-rollid peavad olema teadvustatud ja kaetud</p>
+      <div class="absolute top-0 right-0 rounded-full bg-white opacity-10" style="width:44vmin;height:44vmin;transform:translate(40%,-40%)"></div>
+      <div class="absolute bottom-0 left-0 rounded-full bg-white opacity-10" style="width:32vmin;height:32vmin;transform:translate(-35%,35%)"></div>
+      <div class="sc z-10">
+        <p class="s-label text-white/60 uppercase font-semibold s-mb-s text-center">Kokkuvõte</p>
+        <h2 class="s-h2 font-black text-white s-mb-m text-center">Võtmesõnumid</h2>
+        <div style="display:flex;flex-direction:column;gap:clamp(0.75rem,1.5vw,1.5rem)">
+          <div class="flex items-center s-gap s-p bg-white/20 rounded-xl">
+            <span class="shrink-0" style="font-size:clamp(1.5rem,3vw,3rem)">🎯</span>
+            <p class="s-body text-white font-semibold">Kõik IT-rollid peavad olema teadvustatud ja kaetud</p>
           </div>
-          <div class="flex items-center gap-4 p-4 bg-white/20 rounded-xl">
-            <span class="text-2xl shrink-0">🔑</span>
-            <p class="text-white font-semibold">Erinevad rollid nõuavad erinevaid spetsiifilisi pädevusi</p>
+          <div class="flex items-center s-gap s-p bg-white/20 rounded-xl">
+            <span class="shrink-0" style="font-size:clamp(1.5rem,3vw,3rem)">🔑</span>
+            <p class="s-body text-white font-semibold">Erinevad rollid nõuavad erinevaid spetsiifilisi pädevusi</p>
           </div>
-          <div class="flex items-center gap-4 p-4 bg-white/20 rounded-xl">
-            <span class="text-2xl shrink-0">🤝</span>
-            <p class="text-white font-semibold">Sismine ja väline kompetents tasakaalus = säästlik lahendus</p>
+          <div class="flex items-center s-gap s-p bg-white/20 rounded-xl">
+            <span class="shrink-0" style="font-size:clamp(1.5rem,3vw,3rem)">🤝</span>
+            <p class="s-body text-white font-semibold">Sisemine ja väline kompetents tasakaalus = säästlik lahendus</p>
           </div>
-          <div class="flex items-center gap-4 p-4 bg-white/20 rounded-xl">
-            <span class="text-2xl shrink-0">🏆</span>
-            <p class="text-white font-semibold">Süsteemne juhtimine algab direktori eestvedamisest</p>
+          <div class="flex items-center s-gap s-p bg-white/20 rounded-xl">
+            <span class="shrink-0" style="font-size:clamp(1.5rem,3vw,3rem)">🏆</span>
+            <p class="s-body text-white font-semibold">Süsteemne juhtimine algab direktori eestvedamisest</p>
           </div>
         </div>
       </div>
