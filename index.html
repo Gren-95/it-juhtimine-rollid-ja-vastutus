@@ -1,0 +1,845 @@
+<!DOCTYPE html>
+<html lang="et">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rollid ja vastutus - IT juhtimise head tavad koolis</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <style>
+    .slide { display: none; animation: fadeIn 0.35s ease; }
+    .slide.active { display: flex; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateX(24px); }
+      to   { opacity: 1; transform: translateX(0); }
+    }
+    #script-panel {
+      transition: transform 0.3s ease, opacity 0.3s ease;
+      transform: translateX(100%);
+      opacity: 0;
+    }
+    #script-panel.open {
+      transform: translateX(0);
+      opacity: 1;
+    }
+  </style>
+</head>
+<body class="bg-gray-950 overflow-hidden h-screen select-none">
+
+  <!-- Top progress bar -->
+  <div class="fixed top-0 left-0 w-full h-1 bg-gray-800 z-50">
+    <div id="progress" class="h-full bg-[#3CBFB8] transition-all duration-400" style="width:6.25%"></div>
+  </div>
+
+  <!-- Script panel -->
+  <div id="script-panel" class="fixed top-1 right-0 bottom-14 w-96 bg-white shadow-2xl z-40 flex flex-col rounded-l-2xl overflow-hidden pointer-events-none">
+    <div class="flex items-center justify-between px-5 py-4 border-b border-gray-100 bg-gray-50">
+      <div class="flex items-center gap-2">
+        <span class="w-2 h-2 rounded-full bg-[#3CBFB8]"></span>
+        <span class="text-xs font-semibold text-gray-500 uppercase tracking-widest">Ettekande skript</span>
+      </div>
+      <button id="close-script" class="w-7 h-7 rounded-full bg-gray-200 hover:bg-gray-300 text-gray-500 flex items-center justify-center text-sm transition-colors pointer-events-auto">&#x2715;</button>
+    </div>
+    <div id="script-body" class="flex-1 overflow-y-auto px-5 py-5 text-sm text-gray-700 leading-relaxed space-y-3 pointer-events-auto"></div>
+  </div>
+
+  <!-- Page jump modal -->
+  <div id="page-jump" class="fixed inset-0 bg-black/60 z-50 items-center justify-center" style="display:none">
+    <div class="bg-white rounded-2xl shadow-2xl p-6 w-56 flex flex-col gap-3">
+      <p class="text-sm font-bold text-gray-700 text-center">Mine lehele</p>
+      <input id="page-input" type="text" inputmode="numeric"
+        class="border-2 border-gray-200 rounded-xl px-3 py-2 text-center text-lg font-bold text-gray-800 outline-none focus:border-[#3CBFB8] transition-colors w-full"
+        placeholder="1" autocomplete="off">
+      <p id="page-hint" class="text-xs text-gray-400 text-center"></p>
+    </div>
+  </div>
+
+  <!-- Cooldown bar -->
+  <div id="cooldown-bar" class="fixed bottom-14 left-0 h-0.5 bg-[#3CBFB8] z-50 transition-none" style="width:0%"></div>
+
+  <!-- Slides wrapper -->
+  <div id="deck" class="w-full" style="height:calc(100vh - 56px)">
+
+    <!-- SLIDE 1 · Title -->
+    <div class="slide active flex-col items-center justify-center h-full bg-[#3CBFB8] relative overflow-hidden">
+      <div class="absolute top-0 right-0 w-72 h-72 rounded-full bg-white opacity-10 translate-x-24 -translate-y-24"></div>
+      <div class="absolute bottom-0 left-0 w-48 h-48 rounded-full bg-white opacity-10 -translate-x-16 translate-y-16"></div>
+      <div class="text-center px-12 z-10">
+        <p class="text-white/60 text-xs tracking-widest uppercase font-semibold mb-6">IT juhtimise head tavad koolis</p>
+        <h1 class="text-7xl font-black text-white leading-tight mb-4">Rollid ja<br>vastutus</h1>
+        <div class="w-20 h-1 bg-white/40 mx-auto my-6"></div>
+        <p class="text-white/80 text-xl mb-10">Alateemad 4.0 ja 4.1 - IT-rollide jagunemine</p>
+        <div class="flex items-center justify-center gap-3 text-white/60 text-base">
+          <span>Eero &amp; Efe</span><span>·</span><span>2025</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- SLIDE 2 · Agenda -->
+    <div class="slide flex-col items-center justify-center h-full bg-white">
+      <div class="max-w-2xl w-full px-14">
+        <p class="text-[#3CBFB8] text-xs tracking-widest uppercase font-semibold mb-3">Sisukord</p>
+        <h2 class="text-4xl font-bold text-gray-800 mb-8">Mida me täna käsitleme?</h2>
+        <div class="space-y-4">
+          <div class="flex items-start gap-5 p-5 bg-[#f0fbfa] rounded-2xl border border-[#3CBFB8]/20">
+            <span class="text-2xl font-black text-[#3CBFB8] mt-0.5 w-10 shrink-0">4.0</span>
+            <div>
+              <p class="font-bold text-gray-800 text-lg">Rollid ja vastutus</p>
+              <p class="text-gray-500 text-sm">IT-meeskond · 3 ülesannet · koolide reaalsus · IT-organisatsioon</p>
+            </div>
+          </div>
+          <div class="flex items-start gap-5 p-5 bg-[#f0fbfa] rounded-2xl border border-[#3CBFB8]/20">
+            <span class="text-2xl font-black text-[#3CBFB8] mt-0.5 w-10 shrink-0">4.1</span>
+            <div>
+              <p class="font-bold text-gray-800 text-lg">IT-rollide jagunemine</p>
+              <p class="text-gray-500 text-sm">Org-skeem · rollide tabel · koostööpartnerid · hea tava näide</p>
+            </div>
+          </div>
+        </div>
+        <p class="text-gray-300 text-xs mt-6 text-center">Allikas: IT juhtimise head tavad koolis (Tiigrihüpe, 2013)</p>
+      </div>
+    </div>
+
+    <!-- SLIDE 3 · IT-meeskond - kes nad on -->
+    <div class="slide flex-col items-center justify-center h-full bg-white">
+      <div class="max-w-3xl w-full px-14">
+        <p class="text-[#3CBFB8] text-xs tracking-widest uppercase font-semibold mb-3">4. Rollid ja vastutus</p>
+        <h2 class="text-4xl font-bold text-gray-800 mb-8">IT-meeskond koolis</h2>
+        <div class="grid grid-cols-2 gap-5">
+          <div class="p-5 rounded-2xl bg-[#f0fbfa] border border-[#3CBFB8]/20">
+            <p class="text-[#3CBFB8] font-bold mb-3 flex items-center gap-2"><span class="text-xl">👥</span> Kes nad on?</p>
+            <p class="text-gray-600 text-sm leading-relaxed">Tavaliselt eriharidusega spetsialistid, kellel on piiritletud spetsiifilised tooülesanded.</p>
+          </div>
+          <div class="p-5 rounded-2xl bg-[#f0fbfa] border border-[#3CBFB8]/20">
+            <p class="text-[#3CBFB8] font-bold mb-3 flex items-center gap-2"><span class="text-xl">📏</span> Suuruse mõju</p>
+            <p class="text-gray-600 text-sm leading-relaxed">Mida suurem organisatsioon, seda täpsem tööjaotus. Väiksemas koolis täidab üks inimene mitmeid rolle.</p>
+          </div>
+          <div class="p-5 rounded-2xl bg-[#f0fbfa] border border-[#3CBFB8]/20">
+            <p class="text-[#3CBFB8] font-bold mb-3 flex items-center gap-2"><span class="text-xl">🏫</span> Koolide reaalsus</p>
+            <p class="text-gray-600 text-sm leading-relaxed">IT-juhi ametikoht on haruldus. Tavaliselt täidab rolle arvutiõpetaja, haridustehnoloog või mõni pädev töötaja.</p>
+          </div>
+          <div class="p-5 rounded-2xl bg-[#f0fbfa] border border-[#3CBFB8]/20">
+            <p class="text-[#3CBFB8] font-bold mb-3 flex items-center gap-2"><span class="text-xl">⚖️</span> Mida teadvustada?</p>
+            <p class="text-gray-600 text-sm leading-relaxed">Oluline on läbi mõelda kooli võimalused ja leida jätkusuutlikud lahendused IT-valdkonna korraldamiseks.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SLIDE 4 · 3 ülesannet -->
+    <div class="slide flex-col items-center justify-center h-full bg-gray-950">
+      <div class="max-w-3xl w-full px-14">
+        <p class="text-[#3CBFB8] text-xs tracking-widest uppercase font-semibold mb-3">4. Rollid ja vastutus</p>
+        <h2 class="text-4xl font-bold text-white mb-10">IT-meeskonna kolm põhiülesannet</h2>
+        <div class="space-y-4">
+          <div class="flex items-start gap-6 p-6 bg-white/5 rounded-2xl border border-white/10">
+            <span class="text-4xl font-black text-[#3CBFB8] shrink-0 leading-none mt-1">1</span>
+            <div>
+              <p class="font-bold text-white text-lg mb-1">Tagada infosüsteemi toimimine ja kasutajatugi</p>
+              <p class="text-gray-400 text-sm">Igapäevane "tulede hoidmine põlemas" - kõik töötab ja kasutajad saavad abi</p>
+            </div>
+          </div>
+          <div class="flex items-start gap-6 p-6 bg-white/5 rounded-2xl border border-white/10">
+            <span class="text-4xl font-black text-[#3CBFB8] shrink-0 leading-none mt-1">2</span>
+            <div>
+              <p class="font-bold text-white text-lg mb-1">Juhtida infosüsteemi arengut</p>
+              <p class="text-gray-400 text-sm">Planeerimine, uuendamine ja arendusprojektide elluviimine</p>
+            </div>
+          </div>
+          <div class="flex items-start gap-6 p-6 bg-white/5 rounded-2xl border border-white/10">
+            <span class="text-4xl font-black text-[#3CBFB8] shrink-0 leading-none mt-1">3</span>
+            <div>
+              <p class="font-bold text-white text-lg mb-1">Toime tulla avariide ja eriolukordadega</p>
+              <p class="text-gray-400 text-sm">Kriisisituatsioonide haldamine ja kiire reageerimine</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SLIDE 5 · Koolide reaalsus -->
+    <div class="slide flex-col items-center justify-center h-full bg-white">
+      <div class="max-w-3xl w-full px-14">
+        <p class="text-[#3CBFB8] text-xs tracking-widest uppercase font-semibold mb-3">4. Rollid ja vastutus</p>
+        <h2 class="text-4xl font-bold text-gray-800 mb-8">Koolide reaalsus</h2>
+        <div class="space-y-4 mb-6">
+          <div class="flex items-start gap-4 p-4 rounded-xl bg-amber-50 border border-amber-200">
+            <span class="text-2xl shrink-0">⚠️</span>
+            <p class="text-gray-700 text-sm leading-relaxed"><strong>IT-juhi ametikoht on haruldus.</strong> Sageli peab IT-funktsioone põhitöö kõrvalt täitma arvutiõpetaja, haridustehnoloog või mõni IT-valdkonnas pädev töötaja.</p>
+          </div>
+          <div class="flex items-start gap-4 p-4 rounded-xl bg-amber-50 border border-amber-200">
+            <span class="text-2xl shrink-0">🔄</span>
+            <p class="text-gray-700 text-sm leading-relaxed"><strong>Lisaks IT-tööle</strong> on IT-spetsialistid sageli hõivatud tunniplaanide, ressursside planeerimise, aruannete koostamise ja muude kõrgemat arvutikasutusoskust nõudvate toodega.</p>
+          </div>
+          <div class="flex items-start gap-4 p-4 rounded-xl bg-amber-50 border border-amber-200">
+            <span class="text-2xl shrink-0">🔁</span>
+            <p class="text-gray-700 text-sm leading-relaxed"><strong>Väikeses kollektiivis</strong> on asenduste tagamine raske - ühe inimese puudumine võib peatada kogu IT-töö.</p>
+          </div>
+        </div>
+        <div class="p-4 bg-[#f0fbfa] rounded-xl border border-[#3CBFB8]/30">
+          <p class="text-[#3CBFB8] font-bold text-sm text-center">KOOLI IT-MEESKONNA MOODUSTAB SAGELI UKS INIMENE JA TAL ON PALJU ERIPÄRASEID TOOÜLESANDEID.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- SLIDE 6 · IT-organisatsioon -->
+    <div class="slide flex-col items-center justify-center h-full bg-white">
+      <div class="max-w-3xl w-full px-14">
+        <p class="text-[#3CBFB8] text-xs tracking-widest uppercase font-semibold mb-3">4. Rollid ja vastutus</p>
+        <h2 class="text-4xl font-bold text-gray-800 mb-6">Mis on IT-organisatsioon?</h2>
+        <div class="p-6 bg-[#f0fbfa] rounded-2xl border-2 border-[#3CBFB8]/30 mb-6">
+          <p class="text-gray-700 text-base leading-relaxed text-center font-medium">IT-organisatsiooni moodustavad <span class="text-[#3CBFB8] font-bold">kõik</span> infosüsteemi too tagamises ja arendamises <span class="text-[#3CBFB8] font-bold">olulist rolli mängivad töötajad.</span></p>
+        </div>
+        <div class="grid grid-cols-3 gap-4">
+          <div class="p-4 bg-gray-50 rounded-xl text-center border border-gray-100">
+            <p class="text-3xl mb-2">🖥️</p>
+            <p class="text-sm font-bold text-gray-700 mb-1">IT-spetsialistid</p>
+            <p class="text-xs text-gray-500">Kasutajatugi, süsteemiülem, IT-juht</p>
+          </div>
+          <div class="p-4 bg-gray-50 rounded-xl text-center border border-gray-100">
+            <p class="text-3xl mb-2">🎓</p>
+            <p class="text-sm font-bold text-gray-700 mb-1">Pedagoogid</p>
+            <p class="text-xs text-gray-500">Haridustehnoloog, arvutiõpetaja, rakenduste peakasutajad</p>
+          </div>
+          <div class="p-4 bg-gray-50 rounded-xl text-center border border-gray-100">
+            <p class="text-3xl mb-2">🏛️</p>
+            <p class="text-sm font-bold text-gray-700 mb-1">Juhtkond</p>
+            <p class="text-xs text-gray-500">Direktor, õppejuht, haldusjuht</p>
+          </div>
+        </div>
+        <p class="text-gray-400 text-xs text-center mt-5">Oma roll on nii juhtkonnal, kasutajatoe spetsialistil kui rakenduste peakasutajatel</p>
+      </div>
+    </div>
+
+    <!-- SLIDE 7 · 4.1 Sissejuhatus -->
+    <div class="slide flex-col items-center justify-center h-full bg-[#3CBFB8] relative overflow-hidden">
+      <div class="absolute top-0 right-0 w-64 h-64 rounded-full bg-white opacity-10 translate-x-20 -translate-y-20"></div>
+      <div class="absolute bottom-0 left-0 w-40 h-40 rounded-full bg-white opacity-10 -translate-x-12 translate-y-12"></div>
+      <div class="text-center px-12 z-10 max-w-2xl">
+        <p class="text-white/60 text-xs tracking-widest uppercase font-semibold mb-6">Alateema</p>
+        <h1 class="text-6xl font-black text-white leading-tight mb-4">4.1</h1>
+        <h2 class="text-4xl font-bold text-white mb-6">IT-rollide jagunemine</h2>
+        <div class="w-16 h-1 bg-white/40 mx-auto my-6"></div>
+        <p class="text-white/80 text-lg">Rollide skeem, vastutus ja pädevused koolis</p>
+      </div>
+    </div>
+
+    <!-- SLIDE 8 · Org chart -->
+    <div class="slide flex-col items-center justify-center h-full bg-gray-950">
+      <div class="max-w-4xl w-full px-10">
+        <p class="text-[#3CBFB8] text-xs tracking-widest uppercase font-semibold mb-3">4.1 IT-rollide jagunemine</p>
+        <h2 class="text-3xl font-bold text-white mb-6">IT-organisatsioon: rollid ja maht</h2>
+        <div class="grid grid-cols-4 gap-3">
+          <!-- Kasutajatugi -->
+          <div class="bg-white/8 rounded-xl p-4 border border-white/10">
+            <p class="text-[#3CBFB8] text-xs font-bold uppercase tracking-wide mb-3">Kasutajatugi</p>
+            <div class="space-y-2">
+              <div class="bg-[#3CBFB8]/20 rounded-lg p-2 text-center">
+                <p class="text-white text-xs font-semibold">Kasutajatoe</p>
+                <p class="text-white text-xs font-semibold">spetsialist</p>
+                <p class="text-[#3CBFB8] text-xs mt-1">0,3-2 ametikohta</p>
+              </div>
+            </div>
+          </div>
+          <!-- Süsteemiülema tood -->
+          <div class="bg-white/8 rounded-xl p-4 border border-white/10">
+            <p class="text-[#3CBFB8] text-xs font-bold uppercase tracking-wide mb-3">Süsteemid</p>
+            <div class="space-y-1.5">
+              <div class="bg-white/10 rounded-lg p-1.5 text-center"><p class="text-white text-xs">Süsteemiülem</p><p class="text-[#3CBFB8] text-xs">0,1-1 amet.</p></div>
+              <div class="bg-white/5 rounded-lg p-1 text-center"><p class="text-gray-400 text-xs">Süsteem A haldur</p></div>
+              <div class="bg-white/5 rounded-lg p-1 text-center"><p class="text-gray-400 text-xs">Süsteem B haldur</p></div>
+              <div class="bg-white/5 rounded-lg p-1 text-center"><p class="text-gray-400 text-xs">Süsteem C haldur</p></div>
+            </div>
+          </div>
+          <!-- Juhtimine -->
+          <div class="bg-white/8 rounded-xl p-4 border border-white/10">
+            <p class="text-[#3CBFB8] text-xs font-bold uppercase tracking-wide mb-3">Juhtimine</p>
+            <div class="space-y-1.5">
+              <div class="bg-[#3CBFB8]/20 rounded-lg p-1.5 text-center"><p class="text-white text-xs font-semibold">IT-juht</p><p class="text-[#3CBFB8] text-xs">0,1-0,5 amet.</p></div>
+              <div class="bg-white/10 rounded-lg p-1.5 text-center"><p class="text-white text-xs">Turbejuht</p><p class="text-[#3CBFB8] text-xs">0,1-0,3 amet.</p></div>
+              <div class="bg-white/10 rounded-lg p-1.5 text-center"><p class="text-white text-xs">Projektijuht</p><p class="text-[#3CBFB8] text-xs">0,3-0,5 amet.</p></div>
+              <div class="bg-white/5 rounded-lg p-1.5 text-center"><p class="text-gray-400 text-xs">Juhtkond</p><p class="text-[#3CBFB8] text-xs">0,05 amet.</p></div>
+            </div>
+          </div>
+          <!-- Spetsialistid -->
+          <div class="bg-white/8 rounded-xl p-4 border border-white/10">
+            <p class="text-[#3CBFB8] text-xs font-bold uppercase tracking-wide mb-3">Spetsialistid</p>
+            <div class="space-y-1.5">
+              <div class="bg-white/10 rounded-lg p-1.5 text-center"><p class="text-white text-xs">Haridustehnoloog</p><p class="text-[#3CBFB8] text-xs">0,3-1 amet.</p></div>
+              <div class="bg-white/5 rounded-lg p-1 text-center"><p class="text-gray-400 text-xs">Veebitoimetaja</p></div>
+              <div class="bg-white/5 rounded-lg p-1 text-center"><p class="text-gray-400 text-xs">Arvutiõpetaja</p></div>
+              <div class="bg-white/5 rounded-lg p-1 text-center"><p class="text-gray-400 text-xs">Rakenduse peakasutajad</p></div>
+            </div>
+          </div>
+        </div>
+        <div class="flex gap-4 mt-4 justify-center">
+          <div class="flex items-center gap-2"><span class="w-3 h-3 rounded-full bg-[#3CBFB8]/60"></span><span class="text-gray-400 text-xs">Kooli IT-ekspert</span></div>
+          <div class="flex items-center gap-2"><span class="w-3 h-3 rounded-full bg-white/20"></span><span class="text-gray-400 text-xs">Kooli töötaja</span></div>
+          <div class="flex items-center gap-2"><span class="w-3 h-3 rounded-full border border-white/40"></span><span class="text-gray-400 text-xs">Väline IT-ekspert</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SLIDE 9 · Kasutajatoe spetsialist -->
+    <div class="slide flex-col items-center justify-center h-full bg-white">
+      <div class="max-w-3xl w-full px-14">
+        <p class="text-[#3CBFB8] text-xs tracking-widest uppercase font-semibold mb-3">4.1 IT-rollide jagunemine</p>
+        <h2 class="text-3xl font-bold text-gray-800 mb-6">Kasutajatoe spetsialist</h2>
+        <div class="grid grid-cols-2 gap-5">
+          <div>
+            <p class="text-gray-500 text-xs uppercase tracking-wide font-semibold mb-3">Vastutus ja kompetents</p>
+            <ul class="space-y-2">
+              <li class="flex gap-2 text-sm text-gray-700"><span class="text-[#3CBFB8] shrink-0 mt-0.5">&#x25B6;</span>Tööde registreerimine ja lahendamine</li>
+              <li class="flex gap-2 text-sm text-gray-700"><span class="text-[#3CBFB8] shrink-0 mt-0.5">&#x25B6;</span>Infotehnoloogiaseadmete haldus</li>
+              <li class="flex gap-2 text-sm text-gray-700"><span class="text-[#3CBFB8] shrink-0 mt-0.5">&#x25B6;</span>Kasutajate juhendamine ja aitamine</li>
+              <li class="flex gap-2 text-sm text-gray-700"><span class="text-[#3CBFB8] shrink-0 mt-0.5">&#x25B6;</span>Seadmete remondi koordineerimine</li>
+              <li class="flex gap-2 text-sm text-gray-700"><span class="text-[#3CBFB8] shrink-0 mt-0.5">&#x25B6;</span>Seadmete ja tarvikute ostmine</li>
+              <li class="flex gap-2 text-sm text-gray-700"><span class="text-[#3CBFB8] shrink-0 mt-0.5">&#x25B6;</span>Probleemide arvestuse pidamine</li>
+            </ul>
+          </div>
+          <div class="space-y-3">
+            <p class="text-gray-500 text-xs uppercase tracking-wide font-semibold mb-3">Kommentaarid</p>
+            <div class="p-3 bg-[#f0fbfa] rounded-xl border border-[#3CBFB8]/20">
+              <p class="text-sm text-gray-600">Läbi tuleb mõelda <strong>jätkusuutlik kasutajatoe korraldus</strong>, sh kättesaadavus</p>
+            </div>
+            <div class="p-3 bg-[#f0fbfa] rounded-xl border border-[#3CBFB8]/20">
+              <p class="text-sm text-gray-600"><strong>Vaja igas koolis.</strong> Erialane kompetentsus mõõdukas.</p>
+            </div>
+            <div class="p-3 bg-[#3CBFB8] rounded-xl">
+              <p class="text-sm text-white font-bold text-center">Töökoormus 0,3-2 ametikohta</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SLIDE 10 · Süsteemiülem -->
+    <div class="slide flex-col items-center justify-center h-full bg-white">
+      <div class="max-w-3xl w-full px-14">
+        <p class="text-[#3CBFB8] text-xs tracking-widest uppercase font-semibold mb-3">4.1 IT-rollide jagunemine</p>
+        <h2 class="text-3xl font-bold text-gray-800 mb-6">Süsteemiülem</h2>
+        <div class="grid grid-cols-2 gap-5">
+          <div>
+            <p class="text-gray-500 text-xs uppercase tracking-wide font-semibold mb-3">Vastutus ja kompetents</p>
+            <ul class="space-y-2">
+              <li class="flex gap-2 text-sm text-gray-700"><span class="text-[#3CBFB8] shrink-0 mt-0.5">&#x25B6;</span>Serverite ja muu tehnoloogia haldus</li>
+              <li class="flex gap-2 text-sm text-gray-700"><span class="text-[#3CBFB8] shrink-0 mt-0.5">&#x25B6;</span>Süsteemide toimimise monitooring</li>
+            </ul>
+          </div>
+          <div class="space-y-3">
+            <p class="text-gray-500 text-xs uppercase tracking-wide font-semibold mb-3">Kommentaarid</p>
+            <div class="p-3 bg-[#f0fbfa] rounded-xl border border-[#3CBFB8]/20">
+              <p class="text-sm text-gray-600">Iga tehnoloogia puhul on <strong>omad spetsiifilised teadmised</strong></p>
+            </div>
+            <div class="p-3 bg-[#f0fbfa] rounded-xl border border-[#3CBFB8]/20">
+              <p class="text-sm text-gray-600">Töömaht ühe tehnoloogia puhul väike - sageli <strong>mõistlikum teenust sisse osta</strong></p>
+            </div>
+            <div class="p-3 bg-[#3CBFB8] rounded-xl">
+              <p class="text-sm text-white font-bold text-center">Töökoormus 0,1-1 ametikohta</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SLIDE 11 · IT-juht -->
+    <div class="slide flex-col items-center justify-center h-full bg-white">
+      <div class="max-w-3xl w-full px-14">
+        <p class="text-[#3CBFB8] text-xs tracking-widest uppercase font-semibold mb-3">4.1 IT-rollide jagunemine</p>
+        <h2 class="text-3xl font-bold text-gray-800 mb-6">IT-juht</h2>
+        <div class="grid grid-cols-2 gap-5">
+          <div>
+            <p class="text-gray-500 text-xs uppercase tracking-wide font-semibold mb-3">Vastutus ja kompetents</p>
+            <ul class="space-y-2">
+              <li class="flex gap-2 text-sm text-gray-700"><span class="text-[#3CBFB8] shrink-0 mt-0.5">&#x25B6;</span>IT-arengu planeerimine ja arengukava elluviimine</li>
+              <li class="flex gap-2 text-sm text-gray-700"><span class="text-[#3CBFB8] shrink-0 mt-0.5">&#x25B6;</span>IT eelarve koostamine ja täitmise järgimine</li>
+              <li class="flex gap-2 text-sm text-gray-700"><span class="text-[#3CBFB8] shrink-0 mt-0.5">&#x25B6;</span>IT-meeskonna juhtimine</li>
+              <li class="flex gap-2 text-sm text-gray-700"><span class="text-[#3CBFB8] shrink-0 mt-0.5">&#x25B6;</span>Koostöö korraldamine partneritega</li>
+              <li class="flex gap-2 text-sm text-gray-700"><span class="text-[#3CBFB8] shrink-0 mt-0.5">&#x25B6;</span>Siseeeskirjade väljatöötamine</li>
+              <li class="flex gap-2 text-sm text-gray-700"><span class="text-[#3CBFB8] shrink-0 mt-0.5">&#x25B6;</span>Juhtkonna nõustamine</li>
+            </ul>
+          </div>
+          <div class="space-y-3">
+            <p class="text-gray-500 text-xs uppercase tracking-wide font-semibold mb-3">Kommentaarid</p>
+            <div class="p-3 bg-[#f0fbfa] rounded-xl border border-[#3CBFB8]/20">
+              <p class="text-sm text-gray-600"><strong>Strateegilise IT-vaate omaja.</strong> Peab hästi tundma kooli protsesse.</p>
+            </div>
+            <div class="p-3 bg-[#f0fbfa] rounded-xl border border-[#3CBFB8]/20">
+              <p class="text-sm text-gray-600">Vajalik kogemus ja lai silmaring. Töömaht suurem <strong>aktiivsel arenguperiooodil.</strong></p>
+            </div>
+            <div class="p-3 bg-[#3CBFB8] rounded-xl">
+              <p class="text-sm text-white font-bold text-center">Töökoormus 0,1-0,5 ametikohta</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SLIDE 12 · Turbejuht + IT koostööpartner -->
+    <div class="slide flex-col items-center justify-center h-full bg-white">
+      <div class="max-w-3xl w-full px-14">
+        <p class="text-[#3CBFB8] text-xs tracking-widest uppercase font-semibold mb-3">4.1 IT-rollide jagunemine</p>
+        <h2 class="text-3xl font-bold text-gray-800 mb-6">Turbejuht &amp; IT koostööpartner</h2>
+        <div class="grid grid-cols-2 gap-5">
+          <div class="p-5 bg-[#f0fbfa] rounded-2xl border border-[#3CBFB8]/20">
+            <p class="font-bold text-gray-800 mb-3 text-base">🔒 Turbejuht</p>
+            <ul class="space-y-1.5 text-sm text-gray-600 mb-4">
+              <li class="flex gap-2"><span class="text-[#3CBFB8]">&#x25B6;</span>Turvameetmete valimine ja juurutamine</li>
+              <li class="flex gap-2"><span class="text-[#3CBFB8]">&#x25B6;</span>Turvalisusteadlikkuse tõstmine</li>
+              <li class="flex gap-2"><span class="text-[#3CBFB8]">&#x25B6;</span>Turvalisuse järelevalve ja administreerimine</li>
+            </ul>
+            <div class="p-2 bg-white rounded-lg border border-[#3CBFB8]/30 text-xs text-gray-500">Infoturbe üldvastutus on kooli direktoril</div>
+            <div class="mt-2 p-2 bg-[#3CBFB8] rounded-lg text-xs text-white font-bold text-center">0,1-0,3 ametikohta</div>
+          </div>
+          <div class="p-5 bg-[#f0fbfa] rounded-2xl border border-[#3CBFB8]/20">
+            <p class="font-bold text-gray-800 mb-3 text-base">🤝 IT koostööpartner</p>
+            <ul class="space-y-1.5 text-sm text-gray-600 mb-4">
+              <li class="flex gap-2"><span class="text-[#3CBFB8]">&#x25B6;</span>Spetsiifiline tehniline kompetents</li>
+              <li class="flex gap-2"><span class="text-[#3CBFB8]">&#x25B6;</span>Serverite haldus, tarkvara arendus</li>
+            </ul>
+            <div class="p-2 bg-white rounded-lg border border-[#3CBFB8]/30 text-xs text-gray-500">Koostöökokkuleppeed peavad olema täpsed</div>
+            <div class="mt-2 p-2 bg-amber-100 rounded-lg border border-amber-200 text-xs text-amber-700 font-bold text-center">Oigete partnerite valik aitab kulusid hoida</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SLIDE 13 · Juhtkond + Veebitoimetaja + Projektijuht -->
+    <div class="slide flex-col items-center justify-center h-full bg-white">
+      <div class="max-w-3xl w-full px-14">
+        <p class="text-[#3CBFB8] text-xs tracking-widest uppercase font-semibold mb-3">4.1 IT-rollide jagunemine</p>
+        <h2 class="text-3xl font-bold text-gray-800 mb-6">Juhtkond, Veebitoimetaja &amp; Projektijuht</h2>
+        <div class="grid grid-cols-3 gap-4">
+          <div class="p-4 bg-[#f0fbfa] rounded-2xl border border-[#3CBFB8]/20">
+            <p class="font-bold text-gray-800 mb-2 text-sm">🏛️ Juhtkond</p>
+            <ul class="space-y-1 text-xs text-gray-600 mb-3">
+              <li>&#x25B6; Kooli arengu planeerimine</li>
+              <li>&#x25B6; IT eelarve kinnitamine</li>
+              <li>&#x25B6; Tegevuskava hindamine</li>
+              <li>&#x25B6; Arendusprojektide prioriteedid</li>
+            </ul>
+            <p class="text-xs text-gray-400 mb-2">Tagada tuleb otsustamiseks vajalik IT-pädevus</p>
+            <div class="p-1.5 bg-[#3CBFB8] rounded-lg text-xs text-white font-bold text-center">0,05 ametikohta</div>
+          </div>
+          <div class="p-4 bg-[#f0fbfa] rounded-2xl border border-[#3CBFB8]/20">
+            <p class="font-bold text-gray-800 mb-2 text-sm">🌐 Veebitoimetaja</p>
+            <ul class="space-y-1 text-xs text-gray-600 mb-3">
+              <li>&#x25B6; Kooli veebi sisu ja vormi tagamine</li>
+            </ul>
+            <p class="text-xs text-gray-400 mb-2">Ei pea olema IT-haridusega. Veebiserveri haldus vastutus süsteemiülemal.</p>
+            <div class="p-1.5 bg-[#3CBFB8] rounded-lg text-xs text-white font-bold text-center">0,1-0,3 ametikohta</div>
+          </div>
+          <div class="p-4 bg-[#f0fbfa] rounded-2xl border border-[#3CBFB8]/20">
+            <p class="font-bold text-gray-800 mb-2 text-sm">📋 Projektijuht</p>
+            <ul class="space-y-1 text-xs text-gray-600 mb-3">
+              <li>&#x25B6; Arendusprojektide läbiviimine</li>
+              <li>&#x25B6; Vajaduste kogumine ja analüüs</li>
+              <li>&#x25B6; Kooli huvide kaitse</li>
+            </ul>
+            <p class="text-xs text-gray-400 mb-2">Nõuab projektijuhtimise pädevust</p>
+            <div class="p-1.5 bg-[#3CBFB8] rounded-lg text-xs text-white font-bold text-center">0,3-0,5 ametikohta</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SLIDE 14 · Rakenduse peakasutaja + Haridustehnoloog + Arvutiõpetaja -->
+    <div class="slide flex-col items-center justify-center h-full bg-white">
+      <div class="max-w-3xl w-full px-14">
+        <p class="text-[#3CBFB8] text-xs tracking-widest uppercase font-semibold mb-3">4.1 IT-rollide jagunemine</p>
+        <h2 class="text-3xl font-bold text-gray-800 mb-6">Pedagoogilised rollid IT-organisatsioonis</h2>
+        <div class="grid grid-cols-3 gap-4">
+          <div class="p-4 bg-[#f0fbfa] rounded-2xl border border-[#3CBFB8]/20">
+            <p class="font-bold text-gray-800 mb-2 text-sm">📱 Rakenduse peakasutaja</p>
+            <ul class="space-y-1 text-xs text-gray-600 mb-3">
+              <li>&#x25B6; Kasutajate koolitamine</li>
+              <li>&#x25B6; Kasutajaõiguste määratlemine</li>
+              <li>&#x25B6; Arendussoovide kogumine</li>
+            </ul>
+            <p class="text-xs text-gray-400 mb-2">Tavaliselt selle rakenduse valdkonna vastutav töötaja</p>
+            <div class="p-1.5 bg-[#3CBFB8] rounded-lg text-xs text-white font-bold text-center">0,05 amet./rakendus</div>
+          </div>
+          <div class="p-4 bg-[#f0fbfa] rounded-2xl border border-[#3CBFB8]/20">
+            <p class="font-bold text-gray-800 mb-2 text-sm">🖥️ Haridustehnoloog</p>
+            <ul class="space-y-1 text-xs text-gray-600 mb-3">
+              <li>&#x25B6; E-õppe arendamine koolis</li>
+              <li>&#x25B6; Õpitarkvara koordineerimine</li>
+              <li>&#x25B6; Õpetajate ja õpilaste juhendamine</li>
+            </ul>
+            <p class="text-xs text-gray-400 mb-2">Määratleda vastutus e-õppe tark- ja riistvara haldamisel</p>
+            <div class="p-1.5 bg-[#3CBFB8] rounded-lg text-xs text-white font-bold text-center">0,3-1 ametikohta</div>
+          </div>
+          <div class="p-4 bg-[#f0fbfa] rounded-2xl border border-[#3CBFB8]/20">
+            <p class="font-bold text-gray-800 mb-2 text-sm">📚 Arvutiõpetaja</p>
+            <ul class="space-y-1 text-xs text-gray-600 mb-3">
+              <li>&#x25B6; Arvutiõpetuse tundide andmine</li>
+              <li>&#x25B6; IT-huvitegevuse juhtimine</li>
+            </ul>
+            <p class="text-xs text-gray-400 mb-2">Sageli saab endale ka täiendavaid IT-ülesandeid</p>
+            <div class="p-1.5 bg-gray-200 rounded-lg text-xs text-gray-600 font-bold text-center">Põhitöö: õpetamine</div>
+          </div>
+        </div>
+        <div class="mt-4 p-3 bg-[#f0fbfa] rounded-xl border border-[#3CBFB8]/20 text-center">
+          <p class="text-sm text-gray-600">Kõiki IT-teenuseid on võimalik sisse osta - seda alates IT-juhist kuni kasutajatoe pakkujani</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- SLIDE 15 · Olulised põhimõtted -->
+    <div class="slide flex-col items-center justify-center h-full bg-gray-950">
+      <div class="max-w-3xl w-full px-14">
+        <p class="text-[#3CBFB8] text-xs tracking-widest uppercase font-semibold mb-3">4.1 IT-rollide jagunemine</p>
+        <h2 class="text-4xl font-bold text-white mb-10">Olulised põhimõtted</h2>
+        <div class="space-y-4">
+          <div class="flex items-start gap-5 p-5 bg-white/5 rounded-2xl border border-white/10">
+            <span class="text-2xl shrink-0">✅</span>
+            <div>
+              <p class="font-bold text-white mb-1">Kõik rollid peavad olema kaetud</p>
+              <p class="text-gray-400 text-sm">Kas oma töötajate või teenuspartnerite abil - rollist tulenev vastutus peab olema teadvustatud</p>
+            </div>
+          </div>
+          <div class="flex items-start gap-5 p-5 bg-white/5 rounded-2xl border border-white/10">
+            <span class="text-2xl shrink-0">👥</span>
+            <div>
+              <p class="font-bold text-white mb-1">Tavaliselt IT-rollid jagada 1-2 inimese vahel</p>
+              <p class="text-gray-400 text-sm">Erinevates IT-rollides on vaja spetsiifilisi pädevusi</p>
+            </div>
+          </div>
+          <div class="flex items-start gap-5 p-5 bg-white/5 rounded-2xl border border-white/10">
+            <span class="text-2xl shrink-0">🛒</span>
+            <div>
+              <p class="font-bold text-white mb-1">Kõiki IT-teenuseid saab sisse osta</p>
+              <p class="text-gray-400 text-sm">Alates IT-juhist kuni kasutajatoe pakkujani - oigete partnerite valik aitab kulusid kokku hoida</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SLIDE 16 · Hea tava näide -->
+    <div class="slide flex-col items-center justify-center h-full bg-white">
+      <div class="max-w-3xl w-full px-14">
+        <p class="text-[#3CBFB8] text-xs tracking-widest uppercase font-semibold mb-3">Hea tava näide</p>
+        <h2 class="text-3xl font-bold text-gray-800 mb-6">IT-arengu ja igapäevatöö süsteemne juhtimine</h2>
+        <div class="overflow-hidden rounded-2xl border border-gray-100 shadow-sm">
+          <table class="w-full text-sm">
+            <tbody>
+              <tr class="border-b border-gray-100">
+                <td class="px-5 py-3 bg-gray-50 font-semibold text-gray-600 w-1/3">Kool</td>
+                <td class="px-5 py-3 text-gray-700">Tallinna Reaalkool, põhikool-gümnaasium<br><span class="text-gray-400 text-xs">õpetajaid 63, õpilasi 963</span></td>
+              </tr>
+              <tr class="border-b border-gray-100">
+                <td class="px-5 py-3 bg-gray-50 font-semibold text-gray-600">Idee olemus</td>
+                <td class="px-5 py-3 text-gray-700">IT juhtimise töörühm (kollokvium), mis järjepidevalt planeerib IT-arengut ja hindab tegevusplaani täitmist. Protokollid kättesaadavad kõigile EKIS-s.</td>
+              </tr>
+              <tr class="border-b border-gray-100">
+                <td class="px-5 py-3 bg-gray-50 font-semibold text-gray-600">Rakendamine</td>
+                <td class="px-5 py-3 text-gray-700">Alustati <strong>2004. a</strong>. Töörühmas: direktor, õppejuht, arendusjuht, haldusjuht, IT süsteemiülem, IT tugiisik, infojuht-haridustehnoloog.</td>
+              </tr>
+              <tr class="border-b border-gray-100">
+                <td class="px-5 py-3 bg-gray-50 font-semibold text-gray-600">Kasu</td>
+                <td class="px-5 py-3 text-gray-700">IT-valdkonna süsteemne areng, juhtkonna ja töötajate informeeritus IT-teemadel</td>
+              </tr>
+              <tr>
+                <td class="px-5 py-3 bg-gray-50 font-semibold text-gray-600">Edutegur</td>
+                <td class="px-5 py-3">
+                  <span class="inline-block bg-[#3CBFB8] text-white text-xs font-bold px-3 py-1 rounded-full">Direktori eestvedamine</span>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- SLIDE 17 · Kokkuvõte -->
+    <div class="slide flex-col items-center justify-center h-full bg-[#3CBFB8] relative overflow-hidden">
+      <div class="absolute top-0 right-0 w-80 h-80 rounded-full bg-white opacity-10 translate-x-28 -translate-y-28"></div>
+      <div class="absolute bottom-0 left-0 w-56 h-56 rounded-full bg-white opacity-10 -translate-x-20 translate-y-20"></div>
+      <div class="max-w-2xl w-full px-14 z-10">
+        <p class="text-white/60 text-xs tracking-widest uppercase font-semibold mb-6 text-center">Kokkuvõte</p>
+        <h2 class="text-4xl font-black text-white mb-8 text-center">Võtmesõnumid</h2>
+        <div class="space-y-4">
+          <div class="flex items-center gap-4 p-4 bg-white/20 rounded-xl">
+            <span class="text-2xl shrink-0">🎯</span>
+            <p class="text-white font-semibold">Kõik IT-rollid peavad olema teadvustatud ja kaetud</p>
+          </div>
+          <div class="flex items-center gap-4 p-4 bg-white/20 rounded-xl">
+            <span class="text-2xl shrink-0">🔑</span>
+            <p class="text-white font-semibold">Erinevad rollid nõuavad erinevaid spetsiifilisi pädevusi</p>
+          </div>
+          <div class="flex items-center gap-4 p-4 bg-white/20 rounded-xl">
+            <span class="text-2xl shrink-0">🤝</span>
+            <p class="text-white font-semibold">Sismine ja väline kompetents tasakaalus = säästlik lahendus</p>
+          </div>
+          <div class="flex items-center gap-4 p-4 bg-white/20 rounded-xl">
+            <span class="text-2xl shrink-0">🏆</span>
+            <p class="text-white font-semibold">Süsteemne juhtimine algab direktori eestvedamisest</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /deck -->
+
+  <!-- Bottom navigation bar -->
+  <div class="fixed bottom-0 left-0 w-full h-14 bg-gray-900 border-t border-gray-800 flex items-center px-6 gap-4 z-30">
+    <button id="btn-prev" class="px-4 py-1.5 rounded-lg bg-gray-800 hover:bg-gray-700 text-gray-300 text-sm transition-colors">&#x2190; Eelmine</button>
+    <button id="btn-next" class="px-4 py-1.5 rounded-lg bg-[#3CBFB8] hover:bg-[#2da9a2] text-white text-sm font-semibold transition-colors">Järgmine &#x2192;</button>
+    <span id="counter" class="text-gray-500 text-sm ml-2">1 / 17</span>
+    <div class="flex-1"></div>
+    <span class="text-gray-600 text-xs">&#x2190;&#x2192; nooleklahvid &nbsp;|&nbsp; P: mine lehele</span>
+  </div>
+
+<script>
+$(function () {
+  var slides = $('.slide');
+  var total  = slides.length;
+  var cur    = 0;
+
+  var COOLDOWN = 1000;
+  var onCooldown = false;
+
+  $('#page-hint').text('1 - ' + total);
+
+  function startCooldown() {
+    onCooldown = true;
+    $('#cooldown-bar').css({ width: '100%', transition: 'width ' + COOLDOWN + 'ms linear' });
+    setTimeout(function () {
+      onCooldown = false;
+      $('#cooldown-bar').css({ transition: 'none', width: '0%' });
+    }, COOLDOWN);
+  }
+
+  function updateProgress() {
+    var pct = ((cur + 1) / total) * 100;
+    $('#progress').css('width', pct + '%');
+    $('#counter').text((cur + 1) + ' / ' + total);
+  }
+
+  function updateScript() {
+    var lines = scripts[cur] || [];
+    var html = lines.map(function (l) {
+      return '<p>' + l + '</p>';
+    }).join('');
+    $('#script-body').html(html || '<p class="text-gray-400 italic">Skript puudub.</p>');
+  }
+
+  function go(n) {
+    slides.eq(cur).removeClass('active');
+    cur = n;
+    slides.eq(cur).addClass('active');
+    updateProgress();
+    updateScript();
+  }
+
+  go = (function (_go) {
+    return function (n) {
+      if (onCooldown && Math.abs(n - cur) === 1) return;
+      _go(n);
+      startCooldown();
+    };
+  }(go));
+
+  $('#btn-next').on('click', function () { if (cur < total - 1) go(cur + 1); });
+  $('#btn-prev').on('click', function () { if (cur > 0) go(cur - 1); });
+
+  $(document).on('keydown', function (e) {
+    if ($('#page-jump').css('display') !== 'none') return;
+    if (e.key === 'ArrowRight' || e.key === ' ') { e.preventDefault(); if (cur < total - 1) go(cur + 1); }
+    if (e.key === 'ArrowLeft') { e.preventDefault(); if (cur > 0) go(cur - 1); }
+    if (e.key === 'p' || e.key === 'P') openJump();
+  });
+
+  function openJump() {
+    $('#page-jump').css('display', 'flex');
+    setTimeout(function () { $('#page-input').trigger('focus'); }, 50);
+  }
+  function closeJump() {
+    $('#page-jump').css('display', 'none');
+    $('#page-input').val('').removeClass('border-red-400');
+  }
+
+  $('#page-jump').on('click', function (e) { if (e.target === this) closeJump(); });
+
+  $('#page-input').on('keydown', function (e) {
+    var allowed = ['Backspace','Delete','ArrowLeft','ArrowRight','Tab','Enter','Escape'];
+    if (!allowed.includes(e.key) && !/^[0-9]$/.test(e.key)) { e.preventDefault(); return; }
+    if (e.key === 'Escape') { closeJump(); return; }
+    if (e.key === 'Enter') {
+      var n = parseInt($(this).val(), 10) - 1;
+      if (isNaN(n) || n < 0 || n >= total) {
+        $(this).addClass('border-red-400').val('');
+        setTimeout(function () { $('#page-input').removeClass('border-red-400'); }, 600);
+        return;
+      }
+      closeJump();
+      if (n !== cur) go(n);
+    }
+  });
+
+  // Script panel
+  function openScript() {
+    $('#script-panel').addClass('open').css('pointer-events', 'auto');
+  }
+  function closeScript() {
+    $('#script-panel').removeClass('open').css('pointer-events', 'none');
+  }
+
+  $('#close-script').on('click', closeScript);
+
+  // Inject info button into each slide
+  slides.each(function () {
+    var $btn = $('<button>')
+      .attr('title', 'Skript')
+      .css({ position: 'absolute', top: '16px', right: '16px', zIndex: 20 })
+      .addClass('w-8 h-8 rounded-full bg-white/20 hover:bg-white/40 text-white flex items-center justify-center text-sm font-bold transition-colors backdrop-blur-sm border border-white/30')
+      .text('i')
+      .on('click', function (e) { e.stopPropagation(); openScript(); });
+    $(this).css('position', 'relative').append($btn);
+  });
+
+  var scripts = [
+    // Slide 1 - Title
+    [
+      'Tere tulemast! Täna räägime teemal Rollid ja vastutus.',
+      'See on rühmatöö 2 - käsitleme alateemad 4.0 ja 4.1.',
+      'Vaatame, kes moodustavad kooli IT-meeskonna, mis on nende ülesanded ja kuidas rollid jaotuvad.',
+      'Alustame!'
+    ],
+    // Slide 2 - Agenda
+    [
+      'Täna vaatame kahte alateemat.',
+      'Esimeses - alateema 4.0 - räägime IT-meeskonnast üldiselt: kes nad on, millised on nende kolm põhiülesannet ja milline on koolide reaalsus.',
+      'Teises - alateema 4.1 - uurime konkreetseid IT-rolle, nende vastutusvaldkondi, pädevusnõudeid ja mahu hinnanguid.',
+      'Lõpetame hea tava näitega Tallinna Reaalkooli IT juhtimise töörühmast.'
+    ],
+    // Slide 3 - IT-meeskond
+    [
+      'IT-meeskonna moodustavad tavaliselt eriharidusega spetsialistid, kellel on piiritletud spetsiifilised tooülesanded.',
+      'Mida suurem on organisatsioon, seda täpsem on tööjaotus - suuremas koolis saab igal rollil olla oma inimene.',
+      'Koolides on aga reaalsus tihtipeale teine - IT-juhi ametikoht on haruldus.',
+      'Oluline on läbi mõelda kooli võimalused ja leida jätkusuutlikud lahendused IT-valdkonna korraldamiseks.'
+    ],
+    // Slide 4 - 3 ülesannet
+    [
+      'IT-meeskonnal on kolm selgelt defineeritud põhiülesannet.',
+      'Esiteks - tagada igapäevaselt infosüsteemi toimimine ja kasutajatugi. See on nn tulede hoidmine põlemas - kõik töötab ja kasutajad saavad abi.',
+      'Teiseks - juhtida infosüsteemi arengut. See tähendab planeerimist, uuendamist ja arendusprojektide elluviimist.',
+      'Kolmandaks - toime tulla avariide ja eriolukordadega. Kriisisituatsioonid nõuavad kiiret ja kompetentset reageerimist.',
+      'Kõik need kolm ülesannet peavad olema täidetud - küsimus on, kes ja kuidas seda teeb.'
+    ],
+    // Slide 5 - Koolide reaalsus
+    [
+      'Koolide reaalsus IT-meeskonna moodustamisel on sageli keeruline.',
+      'IT-juhi ametikoht on haruldus - tavaliselt peab funktsioone põhitöö kõrvalt täitma arvutiõpetaja, haridustehnoloog või mõni muu pädev töötaja.',
+      'Lisaks IT-tööle on need inimesed hõivatud ka muude ülesannetega - tunniplaanid, ressursside planeerimine, aruanded.',
+      'Väikeses kollektiivis on asenduste tagamine eriti raske - ühe inimese haigus võib põhjustada tõsiseid probleeme.',
+      'Seetõttu on oluline teadvustada kõiki IT-rolle ja leida jätkusuutlikud lahendused.'
+    ],
+    // Slide 6 - IT-organisatsioon
+    [
+      'Oluline mõiste on IT-organisatsioon.',
+      'IT-organisatsiooni ei moodusta ainult klassikalised IT-spetsialistid nagu kasutajatoe inimene või süsteemiülem.',
+      'IT-organisatsiooni kuuluvad kõik, kes mängivad olulist rolli infosüsteemi too tagamises ja arendamises.',
+      'See tähendab ka pedagooge - haridustehnoloog, arvutiõpetaja, rakenduste peakasutajad.',
+      'Ja see tähendab ka juhtkonda - direktor, õppejuht, haldusjuht.',
+      'Kõigil neil on oma roll IT-valdkonna edendamisel.'
+    ],
+    // Slide 7 - 4.1 intro
+    [
+      'Nüüd liigume edasi alateema 4.1 juurde - IT-rollide jagunemine.',
+      'Vaatame konkreetselt, millised rollid on defineeritud, mis on nende vastutus ja kui palju aega need nõuavad.',
+      'Oluline teadvustada, et erinevates IT-rollides on vaja spetsiifilisi pädevusi - üks inimene ei saa olla kõigi alade ekspert.',
+      'Keskmiselt on koolil üks erialase pädevusega IT-inimene, kelle põhikohustus on kasutajatoe ja süsteemiülema tööd.'
+    ],
+    // Slide 8 - Org chart
+    [
+      'Siin on IT-organisatsiooni skeem, mis näitab rolle ja nende mahtu.',
+      'Vasakul on kasutajatoe spetsialistid - nemad on kõige nähtavam IT-roll, kes suhtleb kõige rohkem kasutajatega.',
+      'Keskel on süsteemiülema tood - erinevate süsteemide haldamine, serveritest e-postini.',
+      'Paremal on juhtimistasand - IT-juht, turbejuht, projektijuht ja juhtkond.',
+      'All on spetsialistid - haridustehnoloog, veebitoimetaja, arvutiõpetaja ja erinevate rakenduste peakasutajad.',
+      'Rollid on tähistatud värvidega - teal on kooli IT-eksperdid, hall on kooli töötajad, ja striimitud äärega on välised IT-eksperdid.'
+    ],
+    // Slide 9 - Kasutajatoe spetsialist
+    [
+      'Kasutajatoe spetsialist on kõige nähtavam IT-roll koolis.',
+      'Tema vastutusalas on toolude registreerimine ja lahendamine, seadmete haldus, kasutajate juhendamine, remondi koordineerimine ja seadmete ostmine.',
+      'Oluline on läbi mõelda jätkusuutlik kasutajatoe korraldus - millal ja kuidas on abi kättesaadav.',
+      'See roll on vajalik igas koolis. Erialane kompetentsus on mõõdukas - ei nõua kõrgemat IT-haridust.',
+      'Töökoormus sõltub tugevalt kooli suurusest - väikses koolis 0,3 ametikohta, suures kuni 2 ametikohta.'
+    ],
+    // Slide 10 - Süsteemiülem
+    [
+      'Süsteemiülem haldab servereid ja muud tehnoloogiat ning monitoorib süsteemide toimimist.',
+      'Oluline punkt - iga tehnoloogia nõuab omad spetsiifilised teadmised. E-posti serveri haldus on erinev Wi-Fi võrgu haldusest.',
+      'Seetõttu on töömaht ühe tehnoloogia puhul üldjuhul väike, ja sageli on mõistlikum koostööpartnerilt teenust sisse osta.',
+      'Töökoormus on vahemikus 0,1 kuni 1 ametikoht, sõltuvalt infosüsteemi keerukusest ja tehnoloogiate arvust.'
+    ],
+    // Slide 11 - IT-juht
+    [
+      'IT-juht on strateegilise IT-vaate omaja koolis.',
+      'Tema vastutusalas on IT-arengu planeerimine, eelarve koostamine, meeskonna juhtimine, koostöö partneritega, siseeeskirjad ja juhtkonna nõustamine.',
+      'See nõuab head kooli protsesside tundmist, kogemust ja laia silmaringi.',
+      'Töömaht on suurem IT-valdkonna aktiivsel arenguperiooodil - näiteks suure IT-projekti ajal.',
+      'Töökoormus on 0,1-0,5 ametikohta - see tähendab, et isegi suuremas koolis ei pruugi see olla täiskohaga töö.'
+    ],
+    // Slide 12 - Turbejuht + IT koostööpartner
+    [
+      'Turbejuht vastutab turvameetmete juurutamise, koolituse ja järelevalve eest.',
+      'Tähtis teada - infoturbe üldvastutus on kooli direktoril, mitte IT-inimesel. Turbejuht toetab juurutamist, aga vastutus on üleval.',
+      'Turvalisuse tagamisel on oluline roll ka teistel valdkondadel - ruumid, taristu, personalijuhtimine.',
+      'IT koostööpartner on väline ekspert, keda kaasatakse spetsiifiliste oskuste jaoks - serverite haldus, tarkvara arendus.',
+      'Koostöökokkuleppeed peavad olema täpsed ja tuleb teha asjatundlikku järelevalvet.',
+      'Oigete koostööpartnerite valik aitab kulusid oluliselt kokku hoida.'
+    ],
+    // Slide 13 - Juhtkond + muud
+    [
+      'Juhtkond kinnitab IT-eelarvet, hindab tegevuskava täitmist ja määrab arendusprojektide prioriteete.',
+      'Nende töökoormus IT-küsimustes on ainult 0,05 ametikohta - väike, kuid oluline. Tagada tuleb otsustamiseks vajalik IT-pädevus.',
+      'Veebitoimetaja haldab kooli veebisisu - ta ei pea olema IT-haridusega, kuid veebiserveri halduse vastutus jääb süsteemiülemale.',
+      'Projektijuht viib läbi arendusprojekte ja kaitseb kooli huve välise partneriga koostöös. Nõuab projektijuhtimise pädevust.'
+    ],
+    // Slide 14 - Pedagoogilised rollid
+    [
+      'Kolm pedagoogilist rolli on IT-organisatsioonis väga olulisel kohal.',
+      'Rakenduse peakasutaja on tavaliselt selle rakenduse valdkonna vastutav töötaja - näiteks raamatupidamisprogrammi peakasutaja on raamatupidaja.',
+      'Tema ülesanne on koolitada kasutajaid, määrata kasutajaõigusi ja koguda arendusoove.',
+      'Haridustehnoloog arendab e-õpet ja juhendab õpetajaid. Oluline on selgelt määratleda tema vastutuse ulatus e-õppe tarkvara haldamisel.',
+      'Arvutiõpetaja annab arvutiõpetuse tunde ja juhib IT-huvitegevust - ning sageli saab endale ka täiendavaid IT-ülesandeid.',
+      'Kõiki neid rolle - ja kõiki teisi - on võimalik ka teenusena sisse osta.'
+    ],
+    // Slide 15 - Olulised põhimõtted
+    [
+      'Võtame kokku kolm olulisemat põhimõtet IT-rollide korraldamisel.',
+      'Esiteks - kõik rollid peavad olema kaetud. Ei ole vahet, kas oma töötajaga või partneriga - rollist tulenev vastutus peab olema selgelt teadvustatud.',
+      'Teiseks - tavaliselt tuleb IT-rollid jagada ühe kuni kahe inimese vahel. Erinevad rollid nõuavad erinevaid spetsiifilisi pädevusi.',
+      'Kolmandaks - kõiki IT-teenuseid saab sisse osta, alates IT-juhist kuni kasutajatoe pakkujani. Oigete partnerite valik aitab kulusid kokku hoida.'
+    ],
+    // Slide 16 - Hea tava
+    [
+      'Vaatame konkreetset head tava näidet - Tallinna Reaalkool.',
+      'Koolis on loodud IT juhtimise töörühm ehk kollokvium, mis on tegutsenud juba 2004. aastast - üle 20 aasta!',
+      'Töörühma kuuluvad direktor, õppejuht, arendusjuht, haldusjuht, IT süsteemiülem, IT tugiisik ja infojuht-haridustehnoloog.',
+      'Nad kohtuvad regulaarselt - kiirema arengu perioodil kord nädalas, muidu umbes kord kuus.',
+      'Kõik protokollid on EKIS-s kättesaadavad kõigile kooli töötajatele - läbipaistvus on tagatud.',
+      'Edutegur on direktori eestvedamine - ilma selle toetuseta ei toimiks see nii hästi.'
+    ],
+    // Slide 17 - Kokkuvõte
+    [
+      'Kokkuvõtteks - eduka IT-korralduse võti on selge rollide jaotus ja teadvustamine.',
+      'Kõik IT-rollid peavad olema teadvustatud ja kaetud - kas oma töötajate või partneritega.',
+      'Erinevad rollid nõuavad erinevaid spetsiifilisi pädevusi - üks inimene ei saa olla kõige ekspert.',
+      'Sisemine ja väline kompetents peavad olema tasakaalus - see on säästlik ja jätkusuutlik lahendus.',
+      'Ja süsteemne juhtimine algab direktori eestvedamisest - nagu Tallinna Reaalkool on näidanud juba 20+ aasta jooksul.',
+      'Aitäh tähelepanu eest! Kas on küsimusi?'
+    ]
+  ];
+
+  updateProgress();
+  updateScript();
+});
+</script>
+</body>
+</html>
