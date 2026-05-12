@@ -163,26 +163,21 @@
         <div class="s-grid-2">
           <div class="s-p rounded-2xl bg-white/5 border border-white/10">
             <p class="s-label text-[#3CBFB8] uppercase font-bold tracking-wide s-mb-s">📘 ITIL 4</p>
-            <p class="s-h3 font-bold text-white s-mb-s">IT-teenusehalduse raamistik</p>
-            <p class="s-sub text-gray-400 s-mb-s">Information Technology Infrastructure Library, v4 (2019)</p>
-            <div style="display:flex;flex-direction:column;gap:clamp(0.4rem,0.8vw,0.8rem)">
-              <p class="s-xs text-gray-300">🎯 <strong class="text-white">Mida lahendab:</strong> kuidas IT-osakond pakub teenuseid kasutajatele</p>
-              <p class="s-xs text-gray-300">⚙️ <strong class="text-white">Sisaldab:</strong> 34 praktikat — intsidendihaldus, muudatuste haldus, teadmusbaas, teenuselepingud</p>
-              <p class="s-xs text-gray-300">🏢 <strong class="text-white">Kasutavad:</strong> enamus maailma suurimaid ettevõtteid (Fortune 500), sh pangad ja telekomid Eestis</p>
-            </div>
+            <p class="s-h3 font-bold text-white s-mb-s">Kuidas IT igapäevaselt töötab</p>
+            <p class="s-body text-gray-300">Reeglid probleemide lahendamiseks, muudatuste tegemiseks ja teenuselepingute sõlmimiseks.</p>
+            <p class="s-xs text-gray-500" style="margin-top:1.5em">📍 Kasutavad pea kõik suurettevõtted, sh pangad ja telekomid</p>
           </div>
           <div class="s-p rounded-2xl bg-white/5 border border-white/10">
             <p class="s-label text-[#3CBFB8] uppercase font-bold tracking-wide s-mb-s">📗 Gartner ITOM</p>
-            <p class="s-h3 font-bold text-white s-mb-s">IT-juhtimismudel</p>
-            <p class="s-sub text-gray-400 s-mb-s">IT Operating Model (Gartner)</p>
-            <div style="display:flex;flex-direction:column;gap:clamp(0.4rem,0.8vw,0.8rem)">
-              <p class="s-xs text-gray-300">🎯 <strong class="text-white">Mida lahendab:</strong> kuidas IT-organisatsioon ettevõttele väärtust loob</p>
-              <p class="s-xs text-gray-300">⚙️ <strong class="text-white">Sisaldab:</strong> struktuur, juhtimine, protsessid, võimekused</p>
-              <p class="s-xs text-gray-300">🏗️ <strong class="text-white">3 mudelit:</strong> tsentraliseeritud · detsentraliseeritud · äritulemustega seotud IT</p>
-            </div>
+            <p class="s-h3 font-bold text-white s-mb-s">Kuidas IT-osakond on üles ehitatud</p>
+            <p class="s-body text-gray-300">Mudel selle kohta, kes mille eest vastutab ja kuidas IT-tiim ettevõttele väärtust loob.</p>
+            <p class="s-xs text-gray-500" style="margin-top:1.5em">📍 Kasutatakse IT-strateegia kavandamisel</p>
           </div>
         </div>
-        <p class="s-label text-gray-500 text-center" style="margin-top:clamp(1rem,2vw,2rem)">Allikas: ITSM.tools · AXELOS · Gartner</p>
+        <p class="s-sub text-center text-gray-400" style="margin-top:clamp(1rem,2vw,2rem)">
+          Lühidalt: <strong class="text-white">ITIL</strong> = igapäevane töökorraldus &nbsp;·&nbsp; <strong class="text-white">Gartner</strong> = struktuur ja strateegia
+        </p>
+        <p class="s-label text-gray-500 text-center" style="margin-top:clamp(0.5rem,1vw,1rem)">Allikas: ITSM.tools · AXELOS · Gartner</p>
       </div>
     </div>
 
@@ -723,9 +718,11 @@ $(function () {
     // Slide 3 - Raamistikud lähemalt
     [
       'Kahest tähtsamast IT-juhtimise raamistikust lähemalt.',
-      'ITIL 4 - rahvusvaheline IT-teenusehalduse raamistik. Algselt 1980ndatel UK valitsuse poolt välja töötatud, viimane versioon 2019. aastast. See defineerib kuidas IT-osakond pakub teenuseid kasutajatele - mis on intsidendihaldus, kuidas teha muudatusi, kuidas pidada teadmusbaasi. Kokku 34 praktikat. Kasutavad enamus maailma suurimaid ettevõtteid (Fortune 500), samuti pangad ja telekomid Eestis.',
-      'Gartner IT-juhtimismudel ehk IT Operating Model on Gartneri raamistik selle kohta, kuidas IT-organisatsioon ettevõttele tegelikult väärtust loob. Erinevalt ITIL-ist ei keskendu see niivõrd igapäevaprotsessidele kui struktuurile - kuidas IT-osakond on ülesehitatud, kes mille eest vastutab.',
-      'Gartner toob välja kolm peamist mudelit: tsentraliseeritud IT (üks IT-osakond teenindab kõiki ärisuundi), detsentraliseeritud IT (igal ärisuunal on oma IT) ja kõige uuem - äritulemustega seotud IT, kus IT on jagatud ristfunktsionaalseteks tooteliinideks ühisel digitaalsel alusel.',
+      'ITIL 4 on rahvusvaheline IT-teenusehalduse raamistik, mis kirjeldab kuidas IT-osakond peaks oma igapäevatööd korraldama - kuidas käsitseda probleeme, teha muudatusi, pidada teadmusbaasi. Kasutavad pea kõik maailma suurettevõtted, ka pangad ja telekomid Eestis.',
+      'Gartneri IT-juhtimismudel keskendub millelegi muule - mitte igapäevasele tööle, vaid sellele kuidas IT-osakond on ettevõttes üles ehitatud ja kus ta asub.',
+      'Gartner toob välja kolm tüüpilist mudelit. Esimene on tsentraliseeritud IT - üks IT-osakond teenindab kogu ettevõtet. Nii on enamikes koolides ja ka väikese-keskmise suurusega firmades - üks IT-meeskond kõigi jaoks.',
+      'Teine on detsentraliseeritud IT - igal suuremal äriüksusel on oma IT-meeskond. Näiteks suurel kontsernil nagu Telial võivad mobiilside, internetiteenused ja televisioon olla eraldi äriüksused, igaüks oma IT-tiimiga.',
+      'Kolmas ja uusim on äritulemustega seotud IT - IT pole eraldi osakond, vaid jagatud konkreetsete tooteliinide järgi. Pangas tähendaks see näiteks "mobiilipanga tiimi", "krediidikaardi tiimi" ja "investeerimise tiimi" - igas tiimis on nii arendajad, disainerid kui turbespetsialistid koos, töötamas ühe konkreetse toote kallal.',
       'Koolis pole vaja neid raamistikke täies mahus rakendada, aga nende põhiideed - rollide selgus, protsesside dokumenteerimine, vastutuse jaotus - on kõigile organisatsioonidele kasulikud.',
       '<strong class="text-gray-900">Edasilugemine:</strong>',
       '· <a href="https://itsm.tools/itil-4-explained/" target="_blank" class="text-[#3CBFB8] underline">ITIL 4 raamistik (ITSM.tools)</a>',
